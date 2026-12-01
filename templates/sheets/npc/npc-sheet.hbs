@@ -1,0 +1,176 @@
+<div class="{{cssClass}} npc ffxiv-npc">
+  <button type="button" class="actor-edit-toggle ffxiv-sheet-control{{#if actorEditMode}} active{{/if}}"><i class="fa-solid {{#if actorEditMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i></button>
+  <button type="button" class="ffxiv-sheet-control" data-ffxiv-npc-double aria-pressed="{{#if npc.double}}true{{else}}false{{/if}}" data-tooltip="{{localize 'FFXIVTTRPGLayout.NPCSheet.Double'}}" aria-label="{{localize 'FFXIVTTRPGLayout.NPCSheet.Double'}}"><i class="fa-solid fa-table-columns"></i></button>
+
+  <div class="ffxiv-actor-embed ffxiv-actor-embed--npc ffxiv-npc__frame">
+    <div class="ffxiv-npc__main">
+      <header class="ffxiv-npc__header">
+        <img class="actor-avatar ffxiv-npc__portrait" src="{{actor.img}}" {{#if actorEditMode}}data-edit="img"{{/if}} alt="">
+        <h1 class="ffxiv-actor-embed__name ffxiv-npc__name">
+          {{#if actorEditMode}}<input type="text" name="name" value="{{actor.name}}">{{else}}{{actor.name}}{{/if}}
+        </h1>
+        <div class="ffxiv-npc__rank">
+          {{#if actorEditMode}}
+            <select name="system.threat_rank" aria-label="{{localize 'FFXIV.CharacterSheet.ThreatRanking'}}">
+              <option value="">{{localize "FFXIV.CharacterSheet.ThreatPlaceholder"}}</option>
+              {{#each (array "Mob" "Menace" "Champion" "Solo" "Boss") as |label|}}
+                <option value="{{label}}" {{#if (eq ../system.threat_rank label)}}selected{{/if}}>{{localize (concat "FFXIV.ThreatRanks." label)}}</option>
+              {{/each}}
+            </select>
+            <label class="ffxiv-npc__elite" data-tooltip="{{localize 'FFXIV.CharacterSheet.EliteFoeHint'}}"><input type="checkbox" name="system.elite_foe" {{#if system.elite_foe}}checked{{/if}}> {{localize "FFXIV.CharacterSheet.EliteFoe"}}</label>
+          {{else}}
+            <div class="ffxiv-npc__rank-line">
+              {{#if system.threat_rank}}<span>{{localize (concat "FFXIV.ThreatRanks." system.threat_rank)}}</span>{{/if}}
+              {{#if system.elite_foe}}<img class="ffxiv-npc__elite-icon" src="systems/ffxiv/assets/effects/large_enemy.webp" alt="{{localize 'FFXIV.CharacterSheet.EliteFoe'}}" data-tooltip="{{localize 'FFXIV.CharacterSheet.EliteFoe'}}">{{/if}}
+            </div>
+          {{/if}}
+        </div>
+      </header>
+
+      <section class="ffxiv-actor-embed__stat-panel">
+        <div class="ffxiv-actor-embed__top-line">
+          {{#if actorEditMode}}
+            <span class="ffxiv-actor-embed__top-line-left ffxiv-npc__edit-line">
+              <select name="system.size" aria-label="{{localize 'FFXIV.CharacterSheet.Size'}}">
+                {{#each (array "Small" "Medium" "Large" "Huge" "Colossal") as |label|}}
+                  <option value="{{label}}" {{#if (eq ../system.size label)}}selected{{else if (and (not ../system.size) (eq label "Medium"))}}selected{{/if}}>{{localize (concat "FFXIV.SizeCategories." label)}}</option>
+                {{/each}}
+              </select>
+              <input type="number" class="ffxiv-npc__short" name="prototypeToken.width" value="{{actor.prototypeToken.width}}" min="1">x<input type="number" class="ffxiv-npc__short" name="prototypeToken.height" value="{{actor.prototypeToken.height}}" min="1">
+              <input type="text" name="system.specie" value="{{system.specie}}" placeholder="Hyur">
+            </span>
+            <label class="ffxiv-actor-embed__top-line-right ffxiv-npc__edit-line">{{localize "FFXIV.Attributes.Vigilance"}}: <input type="number" class="ffxiv-npc__short" name="system.secondary_attributes.vigilance.value" value="{{system.secondary_attributes.vigilance.value}}"></label>
+          {{else}}
+            <span class="ffxiv-actor-embed__top-line-left">{{npc.sizeText}}{{npc.specieText}}</span>
+            <span class="ffxiv-actor-embed__top-line-right">{{localize "FFXIV.Attributes.Vigilance"}}: {{npc.vigilance}}</span>
+          {{/if}}
+        </div>
+        <div class="ffxiv-actor-embed__top-content">
+          <div class="ffxiv-actor-embed__top-area">
+            <div class="ffxiv-actor-embed__top-column">
+              {{#if actorEditMode}}
+                <label class="ffxiv-actor-embed__property-line ffxiv-npc__resource"><strong>{{localize "FFXIV.Attributes.Defense"}}:</strong>
+                  <input type="number" name="system.secondary_attributes.defense.value" value="{{system.secondary_attributes.defense.value}}"></label>
+              {{else}}
+                <div class="ffxiv-actor-embed__property-line"><strong>{{npc.leftProperties.[0].label}}:</strong> {{npc.leftProperties.[0].value}}</div>
+              {{/if}}
+              <label class="ffxiv-actor-embed__property-line ffxiv-npc__resource"><strong>{{localize "FFXIV.Health.abbrv"}}:</strong>
+                <input type="number" name="system.health.value" value="{{system.health.value}}"> /
+                {{#if actorEditMode}}<input type="number" name="system.health.max" value="{{system.health.max}}" min="0">{{else}}{{system.health.max}}{{/if}}</label>
+              <label class="ffxiv-actor-embed__property-line ffxiv-npc__resource"><strong>{{localize "FFXIV.Health.barrier"}}:</strong>
+                <input type="number" name="system.barrier.value" value="{{system.barrier.value}}" placeholder="0"></label>
+            </div>
+            <div class="ffxiv-actor-embed__top-column">
+              {{#if actorEditMode}}
+                <label class="ffxiv-actor-embed__property-line ffxiv-npc__resource"><strong>{{localize "FFXIV.Attributes.MagicDefense"}}:</strong>
+                  <input type="number" name="system.secondary_attributes.magic_defense.value" value="{{system.secondary_attributes.magic_defense.value}}"></label>
+                <label class="ffxiv-actor-embed__property-line ffxiv-npc__resource"><strong>{{localize "FFXIV.Attributes.Speed"}}:</strong>
+                  <input type="number" name="system.secondary_attributes.speed.value" value="{{system.secondary_attributes.speed.value}}">
+                  <select name="system.speed_type" aria-label="{{localize 'FFXIV.Attributes.SpeedType'}}">
+                    <option value=""></option>
+                    {{#each (array "Aquatic" "Flying" "Immobile") as |label|}}
+                      <option value="{{label}}" {{#if (eq ../system.speed_type label)}}selected{{/if}}>{{localize (concat "FFXIV.SpeedTypes." label)}}</option>
+                    {{/each}}
+                  </select></label>
+              {{else}}
+                {{#each npc.rightProperties}}<div class="ffxiv-actor-embed__property-line"><strong>{{label}}:</strong> {{value}}</div>{{/each}}
+              {{/if}}
+            </div>
+          </div>
+          <div class="ffxiv-actor-embed__primary-row">
+            {{#each npc.primaryStats}}
+              {{#if @root.actorEditMode}}
+                <label class="ffxiv-actor-embed__primary-stat"><span class="ffxiv-actor-embed__primary-label">{{label}}</span><input type="number" class="ffxiv-actor-embed__primary-value" name="system.primary_attributes.{{key}}.value" value="{{lookup (lookup @root.system.primary_attributes key) "value"}}"></label>
+              {{else}}
+                <button type="button" class="ffxiv-actor-embed__primary-stat roll-attribute" data-attribute="{{key}}"><span class="ffxiv-actor-embed__primary-label">{{label}}</span><span class="ffxiv-actor-embed__primary-value">{{value}}</span></button>
+              {{/if}}
+            {{/each}}
+          </div>
+        </div>
+      </section>
+
+      <nav class="sheet-tabs ffxiv-npc__tabs">
+        <a data-tab="statblock">{{localize "FFXIVTTRPGLayout.NPCSheet.Statblock"}}</a>
+        <a data-tab="effects">{{localize "FFXIV.CharacterSheet.Effects"}}</a>
+        <a data-tab="tactics">{{localize "FFXIV.Encounter.Tactics"}}</a>
+      </nav>
+
+      <section class="sheet-body ffxiv-npc__body">
+        <div class="tab ffxiv-npc__list" data-tab="statblock">
+          {{#if (or npc.traits.length actorEditMode)}}
+            <h5 class="ffxiv-actor-embed__section-title">{{localize "FFXIV.Abilities.TraitsShort"}}
+              {{#if actorEditMode}}<button type="button" class="ffxiv-npc__item-button ffxiv-mini-button ffxiv-npc__create" data-ffxiv-npc-create-trait aria-label="{{localize 'FFXIV.ItemType.trait'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}</h5>
+          {{/if}}
+          {{#each npc.traits}}
+            <div class="ffxiv-actor-embed__item-block" data-item-id="{{id}}">
+              <div class="ffxiv-actor-embed__ability-header">
+                <div class="ffxiv-actor-embed__item-name">
+                  {{#if @root.actorEditMode}}<button type="button" class="ffxiv-npc__item-button ffxiv-mini-button" data-ffxiv-item-action data-item-id="{{id}}"><i class="fa-solid fa-pen"></i></button>{{/if}}
+                  {{#if flags.ffxiv.activeEffectLinked}}<span class="ffxiv-npc__active">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Active"}}</span>{{/if}}
+                  {{name}}
+                  {{#if @root.actorEditMode}}{{> ffxivNpcMove}}<button type="button" class="ability-delete ffxiv-npc__item-button ffxiv-mini-button" data-item-id="{{id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+                </div>
+                {{#if system.activable}}
+                  <div class="ability-limitations ffxiv-npc__limitations">
+                    <div class="limitation-wrapper"><input type="checkbox" class="limitation active" data-item-id="{{id}}" {{#if system.active}}checked{{/if}}><span class="checkmark"></span></div>
+                  </div>
+                {{/if}}
+              </div>
+              {{#if descriptionHtml}}<div class="ffxiv-actor-embed__trait-detail">{{{descriptionHtml}}}</div>{{/if}}
+            </div>
+          {{/each}}
+
+          {{#if (or npc.abilities.length actorEditMode)}}
+            <h5 class="ffxiv-actor-embed__section-title">{{localize "FFXIV.Abilities.Abilities"}}
+              {{#if actorEditMode}}<button type="button" class="ffxiv-npc__item-button ffxiv-mini-button ffxiv-npc__create npc-add-ability" aria-label="{{localize 'FFXIV.Abilities.Abilities'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}</h5>
+          {{/if}}
+          {{#each npc.abilities}}
+            <div class="ability-card ffxiv-actor-embed__ability-block" data-item-id="{{id}}">
+              <div class="ffxiv-actor-embed__ability-header">
+                <div class="ffxiv-actor-embed__item-name">
+                  <button type="button" class="ffxiv-npc__item-button ffxiv-mini-button" data-ffxiv-item-action data-item-id="{{id}}" data-tooltip="{{#if @root.actorEditMode}}{{localize 'FFXIV.Item.EditItem'}}{{else}}{{localize 'FFXIV.CharacterSheet.Roll'}}{{/if}}"><i class="fa-solid {{#if @root.actorEditMode}}fa-pen{{else}}fa-dice-d20{{/if}}"></i></button>
+                  {{name}}
+                  {{#if @root.actorEditMode}}{{> ffxivNpcMove}}<button type="button" class="ability-delete ffxiv-npc__item-button ffxiv-mini-button" data-item-id="{{id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}
+                </div>
+                {{#if typeLabel}}<div class="ffxiv-actor-embed__ability-tags">{{typeLabel}}</div>{{/if}}
+                {{#if system.job_resources_max}}
+                  <div class="ability-limitations ffxiv-npc__limitations">
+                    {{#repeat system.job_resources_max}}
+                      <div class="limitation-wrapper"><input type="checkbox" class="job_resource" data-index="{{index}}" data-item-id="{{../id}}" {{#if (lookup ../system.job_resource_status index)}}checked{{/if}}><span class="checkmark"></span></div>
+                    {{/repeat}}
+                  </div>
+                {{/if}}
+              </div>
+              <div class="ffxiv-actor-embed__ability-body">
+                {{> ffxivNpcAbilityDetail}}
+                {{#if markerPreview}}
+                  <div class="ffxiv-actor-embed__marker">
+                    {{> "systems/ffxiv/templates/actor/parts/actor-marker-preview.hbs"}}
+                    <div class="ffxiv-npc__marker-buttons">
+                      <button type="button" class="ability-marker-button ffxiv-mini-button" data-item-id="{{id}}" data-marker-action="place"><i class="fa-solid fa-crosshairs"></i> {{localize "FFXIV.MarkerPlacement.Ability.Place"}}</button>
+                      <button type="button" class="ability-marker-button ffxiv-mini-button" data-item-id="{{id}}" data-marker-action="resolve"><i class="fa-solid fa-check"></i> {{localize "FFXIV.MarkerPlacement.Ability.Resolve"}}</button>
+                    </div>
+                  </div>
+                {{/if}}
+              </div>
+            </div>
+          {{/each}}
+        </div>
+
+        <div class="tab ffxiv-npc__effects" data-tab="effects">
+          {{> "systems/ffxiv/templates/actor/parts/actor-effects.hbs"}}
+        </div>
+
+        <div class="tab ffxiv-npc__tactics themed theme-light" data-tab="tactics">
+          {{#if actorEditMode}}
+            <prose-mirror name="system.biography" value="{{source.biography}}" document-uuid="{{actor.uuid}}" class="ffxiv-inline-editor"></prose-mirror>
+          {{else}}
+            {{{npc.tactics}}}
+          {{/if}}
+        </div>
+      </section>
+    </div>
+
+    <div class="ffxiv-npc__extension"></div>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 /* Pet Embed */
 
-import { buildPetCardData } from "../sheets/class-summary-data.js";
+import { buildPetCardData } from "../sheets/class-summary/class-summary-data.js";
 import { embedPattern, enrichEmbed, normalizePosition, pickPosition } from "../utils/enricher-options.js";
 import { renderElement } from "../utils/render.js";
 
@@ -11,7 +11,7 @@ export async function createPetEmbed(uuid, { label, position, depth = 1 } = {}) 
   const templateData = await buildPetCardData(actor, { depth });
   if (!templateData) return null;
 
-  const root = await renderElement("modules/ffxiv-ttrpg-layout/templates/embeds/pet-embed.hbs", templateData);
+  const root = await renderElement("modules/ffxiv-ttrpg-layout/templates/sheets/partials/ffxivPetCard.hbs", { pet: templateData });
   if (!root) return null;
 
   if (label) root.dataset.label = label;

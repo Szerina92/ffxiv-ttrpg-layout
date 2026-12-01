@@ -18,7 +18,7 @@ const state = { link: null, tooltip: null, timer: null, cancelLock: null, cancel
 
 let lockHelpers = null;
 function loadLockHelpers() {
-  lockHelpers ??= import(foundry.utils.getRoute("systems/ffxiv/module/helpers/tooltips.mjs")).catch(() => null);
+  lockHelpers ??= import(foundry.utils.getRoute(`systems/${game.system.id}/module/helpers/tooltips.mjs`)).catch(() => null);
   return lockHelpers;
 }
 

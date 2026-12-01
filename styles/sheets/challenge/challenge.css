@@ -1,0 +1,333 @@
+/* =========================================================
+   Extended Challenge page
+   ========================================================= */
+
+.ffxiv-challenge {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--ffxiv-ink);
+  font-family: "Roboto", sans-serif;
+  font-size: 13px;
+}
+
+.ffxiv-challenge .ffxiv-frame {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ffxiv-challenge__heading {
+  margin: 0;
+  border: 0;
+  color: var(--ffxiv-ink-brown);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 26px;
+  font-variant: small-caps;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ffxiv-challenge__heading--medium {
+  font-size: 19px;
+}
+
+.ffxiv-challenge__heading--small {
+  font-size: 18px;
+  text-align: center;
+}
+
+.ffxiv-challenge__label {
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 13px;
+  font-variant: small-caps;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.ffxiv-challenge__label--small {
+  font-size: 11px;
+}
+
+.ffxiv-challenge__label--muted {
+  color: var(--ffxiv-ink-warm);
+  font-size: 11px;
+  text-align: left;
+}
+
+.ffxiv-challenge__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ffxiv-challenge__line {
+  flex: 1 1 auto;
+  min-height: 20px;
+  border-bottom: 1px solid var(--ffxiv-frame-line);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ffxiv-challenge .ffxiv-challenge__big {
+  width: 100%;
+  box-sizing: border-box;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ffxiv-challenge__lined {
+  min-height: 96px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 23px, rgba(122, 97, 70, .45) 23px 24px);
+  line-height: 24px;
+}
+
+.ffxiv-challenge__lined--small {
+  min-height: 40px;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 19px, rgba(122, 97, 70, .4) 19px 20px);
+  line-height: 20px;
+}
+
+.ffxiv-challenge__dark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  background: var(--ffxiv-frame-dark);
+  color: var(--ffxiv-frame-on-dark);
+}
+
+.ffxiv-challenge .ffxiv-challenge__box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  min-height: 52px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background: var(--ffxiv-paper);
+  color: var(--ffxiv-ink);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Goal */
+
+.ffxiv-challenge__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+}
+
+.ffxiv-challenge__goal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-right: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ffxiv-challenge__check input[type="checkbox"] {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.ffxiv-challenge .ffxiv-challenge__round {
+  width: 44px;
+  min-height: 18px;
+  border-bottom: 1px solid var(--ffxiv-ink);
+  text-align: center;
+}
+
+.ffxiv-challenge__question {
+  padding-top: 6px;
+  border-top: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__advantage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+}
+
+.ffxiv-challenge__hint {
+  margin: 0;
+  color: var(--ffxiv-ink-soft);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+/* Steps */
+
+.ffxiv-challenge__step {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) 84px 84px;
+  min-height: 164px;
+}
+
+.ffxiv-challenge__step-number {
+  justify-content: center;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 22px;
+  font-variant: small-caps;
+  font-weight: 700;
+}
+
+.ffxiv-challenge__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+  box-sizing: border-box;
+  border: 3px solid var(--ffxiv-frame-on-dark);
+  border-radius: 50%;
+  background: var(--ffxiv-paper);
+  box-shadow: inset 0 0 0 3px var(--ffxiv-frame-dark);
+  color: var(--ffxiv-ink-brown);
+  font-size: 30px;
+}
+
+.ffxiv-challenge__task {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-right: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 90px;
+  border: 2px solid var(--ffxiv-frame-line);
+  border-radius: 4px;
+}
+
+.ffxiv-challenge__actions > .ffxiv-challenge__label {
+  padding: 2px 6px;
+  border-bottom: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__actions > .ffxiv-challenge__label:first-child,
+.ffxiv-challenge__action-text {
+  border-right: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 40px;
+  padding: 4px 8px;
+}
+
+.ffxiv-challenge__actions > .ffxiv-challenge__value {
+  align-self: center;
+}
+
+.ffxiv-challenge__tally {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  border-right: 2px solid var(--ffxiv-frame-line);
+}
+
+.ffxiv-challenge__tally > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 4px;
+}
+
+.ffxiv-challenge__tally > div + div {
+  border-top: 2px solid var(--ffxiv-frame-line);
+}
+
+/* Complete */
+
+.ffxiv-challenge__complete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+}
+
+.ffxiv-challenge__complete-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 80px;
+  border-right: 2px solid var(--ffxiv-frame-line);
+  color: #b9831f;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 42px;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-shadow: 0 1px 0 #6a4a12, 0 2px 4px rgba(0, 0, 0, .25);
+}
+
+.ffxiv-challenge__complete .ffxiv-frame__gem {
+  width: 12px;
+  height: 12px;
+  background: #8f6518;
+}
+
+/* Reference */
+
+.ffxiv-challenge__reference {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px 170px;
+  gap: 12px;
+  align-items: start;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.ffxiv-challenge__summary ul {
+  margin: 4px 0 0;
+  padding-left: 14px;
+}
+
+.ffxiv-challenge .ffxiv-challenge__table {
+  margin: 0;
+  border: 0;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ffxiv-frame-dark);
+  color: var(--ffxiv-frame-on-dark);
+}
+
+.ffxiv-challenge__table caption {
+  padding: 4px 8px;
+  border-radius: 8px 8px 0 0;
+  background: #47362a;
+  color: var(--ffxiv-frame-on-dark);
+  font-weight: 700;
+  text-align: left;
+}
+
+.ffxiv-challenge__table :is(td, th) {
+  padding: 1px 6px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+/* Edit mode */
+
+.ffxiv-challenge-edit .ffxiv-inline-editor {
+  --ffxiv-editor-height: 140px;
+}

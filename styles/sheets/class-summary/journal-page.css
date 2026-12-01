@@ -2,6 +2,7 @@
    Journal-rendered introduction
    ========================================================= */
 .ffxiv-class-summary__introduction {
+  font-family: "Noto Serif", serif;
   margin: 0 0 22px;
   padding: 0;
   border: 0;

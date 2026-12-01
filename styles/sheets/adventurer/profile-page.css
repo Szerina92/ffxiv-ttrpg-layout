@@ -1,0 +1,223 @@
+/* =========================================================
+   Adventurer Sheet — Profile page
+   ========================================================= */
+
+.ffxiv-adventurer__profile {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ffxiv-adventurer__band-heading--profile {
+  border-color: var(--ffxiv-pet-border);
+  background: var(--ffxiv-pet-header);
+}
+
+/* Fields */
+
+.ffxiv-adventurer__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 13px;
+  row-gap: 6px;
+  padding: 0 5px;
+}
+
+.ffxiv-adventurer__fields--profile {
+  column-gap: 19px;
+}
+
+.ffxiv-adventurer__field {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  min-height: 22px;
+  padding: 2px 0 3px;
+  border-bottom: 1px dotted var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__field--wide {
+  grid-column: 1 / -1;
+}
+
+.ffxiv-adventurer__field-label {
+  flex: 0 0 auto;
+  min-width: 42px;
+  color: var(--ffxiv-ability-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__fields--profile .ffxiv-adventurer__field-label {
+  min-width: 66px;
+}
+
+.ffxiv-adventurer__field-value,
+.ffxiv-adventurer__field input {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ffxiv-ink);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ffxiv-adventurer__field input {
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: "Roboto", sans-serif;
+}
+
+.ffxiv-adventurer__field--number {
+  justify-content: space-between;
+}
+
+.ffxiv-adventurer__field--number :is(.ffxiv-adventurer__field-value, input) {
+  flex: 0 0 32px;
+  width: 32px;
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.ffxiv-adventurer__fields--ranks {
+  row-gap: 3px;
+}
+
+/* Appearance and ranks */
+
+.ffxiv-adventurer__profile-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  align-items: start;
+}
+
+.ffxiv-adventurer__profile-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Profile trait and titles */
+
+.ffxiv-adventurer__profile-trait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 208px;
+  gap: 11px;
+  align-items: start;
+}
+
+.ffxiv-adventurer-card--profile-trait input.ffxiv-adventurer-card__name {
+  height: auto;
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid var(--ffxiv-gold);
+  background: var(--ffxiv-paper-light);
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.ffxiv-adventurer__title-select {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ffxiv-adventurer__title-select select {
+  height: auto;
+  padding: 4px 6px;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 5px;
+  background: var(--ffxiv-paper-light);
+  color: var(--ffxiv-ink);
+  font-size: 12px;
+}
+
+.ffxiv-adventurer__title-active {
+  padding: 2px 0 3px;
+  border-bottom: 1px dotted var(--ffxiv-gold-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__title-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ffxiv-adventurer__title-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 999px;
+  background: var(--ffxiv-paper-light);
+  font-size: 11px;
+}
+
+.ffxiv-adventurer__title-chip.is-active {
+  border-color: var(--ffxiv-gold-dark);
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__title-chip .ffxiv-adventurer__title-delete {
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+}
+
+.ffxiv-adventurer__title-description p {
+  margin: 0 0 .4em;
+}
+
+/* Biography */
+
+.ffxiv-adventurer__biography {
+  min-height: 240px;
+  padding: 3px 10px;
+  border: 2px solid var(--ffxiv-gold-dark);
+  border-radius: 6px;
+  background-color: rgba(247, 244, 233, .75);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 20px, rgba(128, 96, 45, .45) 20px 21px);
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.ffxiv-adventurer__biography p {
+  margin: 0 0 21px;
+}
+
+.ffxiv-adventurer-card .ffxiv-inline-editor {
+  --ffxiv-editor-height: 120px;
+}
+
+/* General options */
+
+.ffxiv-adventurer__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+.ffxiv-adventurer__fields--options {
+  grid-template-columns: minmax(0, 1fr);
+}

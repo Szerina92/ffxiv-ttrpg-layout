@@ -112,3 +112,14 @@
 .ffxiv-journal-sheet .journal-entry-pages.ffxiv-journal__native-pages::-webkit-scrollbar-thumb:hover {
   background: var(--ffxiv-gold-light);
 }
+
+/* =========================================================
+   Journal prose
+   ========================================================= */
+.ffxiv-journal__text {
+  font-family: "Noto Serif", serif;
+}
+
+.ffxiv-journal-sheet :is(.journal-header, .journal-entry-header):not(.journal-entry-sidebar *, .window-header *, .journal-entry-page *) {
+  display: none;
+}

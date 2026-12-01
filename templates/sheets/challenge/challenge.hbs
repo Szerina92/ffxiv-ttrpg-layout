@@ -1,0 +1,100 @@
+<div class="ffxiv-challenge">
+  <section class="ffxiv-frame ffxiv-challenge__head">
+    <div class="ffxiv-challenge__goal">
+      <div class="ffxiv-challenge__title-row">
+        <h2 class="ffxiv-challenge__heading">{{localize "FFXIVTTRPGLayout.Challenge.Goal"}}</h2>
+        <span class="ffxiv-challenge__value ffxiv-challenge__line">{{challenge.goal}}</span>
+      </div>
+      <label class="ffxiv-challenge__check">
+        <input type="checkbox" {{#if challenge.deadline}}checked{{/if}} disabled>
+        <span>{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.deadline.label"}}</span>
+        <span class="ffxiv-challenge__value ffxiv-challenge__round">{{challenge.deadlineRound}}</span>
+      </label>
+      <label class="ffxiv-challenge__check">
+        <input type="checkbox" {{#if challenge.outcomeByRounds}}checked{{/if}} disabled>
+        <span>{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.outcomeByRounds.label"}}</span>
+      </label>
+      <strong class="ffxiv-challenge__question">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.objective.label"}}</strong>
+      {{> ffxivPageRich field=objective class="ffxiv-challenge__lined"}}
+    </div>
+    <div class="ffxiv-challenge__advantage">
+      <h2 class="ffxiv-challenge__heading ffxiv-challenge__heading--small">{{localize "FFXIV.RollDialog.AdvantageDice"}}</h2>
+      {{> ffxivPageCounter field="advantageDice" value=challenge.advantageDice label=(localize "FFXIV.RollDialog.AdvantageDice") class="ffxiv-counter--large"}}
+      <p class="ffxiv-challenge__hint">{{localize "FFXIVTTRPGLayout.Challenge.AdvantageDiceHint"}}</p>
+    </div>
+  </section>
+
+  {{#each steps as |step|}}
+    <section class="ffxiv-frame ffxiv-challenge__step">
+      <div class="ffxiv-challenge__dark ffxiv-challenge__step-number">
+        <span>{{localize "FFXIVTTRPGLayout.Challenge.Step"}}</span>
+        <span class="ffxiv-challenge__circle">{{step.position}}</span>
+      </div>
+      <div class="ffxiv-challenge__task">
+        <div class="ffxiv-challenge__title-row">
+          <h3 class="ffxiv-challenge__heading ffxiv-challenge__heading--medium">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.task.label"}}</h3>
+          <span class="ffxiv-challenge__value ffxiv-challenge__line">{{step.task}}</span>
+        </div>
+        {{> ffxivPageRich field=step.description class="ffxiv-challenge__lined ffxiv-challenge__lined--small"}}
+        <div class="ffxiv-challenge__actions">
+          <span class="ffxiv-challenge__label">{{localize "FFXIVTTRPGLayout.Challenge.StepActions"}}</span>
+          <span class="ffxiv-challenge__label ffxiv-challenge__label--small">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.successesRequired.label"}}</span>
+          <div class="ffxiv-challenge__action-text">
+            <span class="ffxiv-challenge__label ffxiv-challenge__label--muted">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.actions.label"}}</span>
+            <span class="ffxiv-challenge__value">{{step.actions}}</span>
+          </div>
+          <span class="ffxiv-challenge__value ffxiv-challenge__big">{{step.successesRequired}}</span>
+        </div>
+      </div>
+      <div class="ffxiv-challenge__tally">
+        <div>
+          <span class="ffxiv-challenge__label ffxiv-challenge__label--small">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.successes.label"}}</span>
+          {{> ffxivPageCounter field=(concat "steps." step.index ".successes") value=step.successes label=(localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.successes.label")}}
+        </div>
+        <div>
+          <span class="ffxiv-challenge__label ffxiv-challenge__label--small">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.failures.label"}}</span>
+          {{> ffxivPageCounter field=(concat "steps." step.index ".failures") value=step.failures label=(localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.failures.label")}}
+        </div>
+      </div>
+      <div class="ffxiv-challenge__dark ffxiv-challenge__rounds">
+        <span class="ffxiv-challenge__label ffxiv-challenge__label--small">{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.rounds.label"}}</span>
+        {{> ffxivPageCounter field=(concat "steps." step.index ".rounds") value=step.rounds label=(localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.rounds.label") class="ffxiv-counter--on-dark"}}
+      </div>
+    </section>
+  {{/each}}
+
+  <section class="ffxiv-frame ffxiv-challenge__complete">
+    <div class="ffxiv-challenge__complete-text">
+      <span class="ffxiv-frame__gem" aria-hidden="true"></span>
+      <span>{{localize "FFXIVTTRPGLayout.Challenge.Complete"}}</span>
+      <span class="ffxiv-frame__gem" aria-hidden="true"></span>
+    </div>
+    <div class="ffxiv-challenge__dark ffxiv-challenge__rounds">
+      <span class="ffxiv-challenge__label ffxiv-challenge__label--small">{{localize "FFXIVTTRPGLayout.Challenge.TotalRounds"}}</span>
+      <span class="ffxiv-challenge__value ffxiv-challenge__box">{{totalRounds}}</span>
+    </div>
+  </section>
+
+  <div class="ffxiv-challenge__reference">
+    <div class="ffxiv-challenge__summary">
+      <strong>{{localize "FFXIVTTRPGLayout.Challenge.Summary"}}</strong>
+      <ul>
+        <li>{{localize "FFXIVTTRPGLayout.Challenge.SummaryRound"}}</li>
+        <li>{{localize "FFXIVTTRPGLayout.Challenge.SummaryProgress"}}</li>
+        <li>{{localize "FFXIVTTRPGLayout.Challenge.SummaryAssist"}}</li>
+      </ul>
+    </div>
+    <table class="ffxiv-challenge__table">
+      <caption>{{localize "FFXIVTTRPGLayout.Challenge.CRTable"}}</caption>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.Easy"}}</td><th>5</th><td>{{localize "FFXIVTTRPGLayout.Challenge.VeryHard"}}</td><th>20</th></tr>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.Average"}}</td><th>10</th><td>{{localize "FFXIVTTRPGLayout.Challenge.ExtremelyHard"}}</td><th>25</th></tr>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.Hard"}}</td><th>15</th><td>{{localize "FFXIVTTRPGLayout.Challenge.NearlyImpossible"}}</td><th>30</th></tr>
+    </table>
+    <table class="ffxiv-challenge__table">
+      <caption>{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.successesRequired.label"}}</caption>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.SimpleTask"}}</td><th>1–2</th></tr>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.AverageTask"}}</td><th>3–4</th></tr>
+      <tr><td>{{localize "FFXIVTTRPGLayout.Challenge.ComplexTask"}}</td><th>5+</th></tr>
+    </table>
+  </div>
+</div>

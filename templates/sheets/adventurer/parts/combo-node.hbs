@@ -1,0 +1,8 @@
+<div class="ffxiv-adventurer-combo{{#if comboChildren.length}} ffxiv-adventurer-combo--parent{{/if}}" data-ffxiv-sort-id="{{item._id}}">
+  {{> ffxivAdventurerCard}}
+  {{#if comboChildren.length}}
+    <div class="ffxiv-adventurer-combo__children" role="group" aria-label="{{localize 'FFXIVTTRPGLayout.ClassSummary.ComboAbilities'}}">
+      {{#each comboChildren}}{{> ffxivAdventurerCombo}}{{/each}}
+    </div>
+  {{/if}}
+</div>

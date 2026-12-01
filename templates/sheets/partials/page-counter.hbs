@@ -1,0 +1,5 @@
+<div class="ffxiv-counter {{class}}" data-ffxiv-counter-page="{{@root.pageUuid}}" data-ffxiv-counter-field="{{field}}">
+  <button type="button" data-action="ffxivCounterStep" data-ffxiv-counter-step="-1" aria-label="−1" {{#unless @root.canEdit}}disabled{{/unless}}>−</button>
+  <input type="number" min="0" value="{{value}}" data-ffxiv-counter-input aria-label="{{label}}" {{#unless @root.canEdit}}disabled{{/unless}}>
+  <button type="button" data-action="ffxivCounterStep" data-ffxiv-counter-step="1" aria-label="+1" {{#unless @root.canEdit}}disabled{{/unless}}>+</button>
+</div>

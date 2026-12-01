@@ -1,0 +1,272 @@
+/* =========================================================
+   Paper Theme — Actor sheets: abilities
+   ========================================================= */
+
+.ffxiv.actor.npc.paper_theme nav.npc-sheet-tabs .sub-tab {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-tab);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-50);
+}
+
+.ffxiv.actor.npc.paper_theme nav.npc-sheet-tabs .sub-tab.active {
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-35);
+}
+
+.ffxiv.actor.npc.paper_theme .actor-player-abilities.modern-panel {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor.npc.paper_theme .actor-player-abilities .npc-create-item {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .abilities-tab-content.modern-panel {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-full-tabs .sub-tab {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-tab);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-50);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-full-tabs .sub-tab.active {
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-35);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .sub-tab-content {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-card {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-card);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-card-info {
+  background: var(--theme-card-head);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-header {
+  border-bottom-color: var(--ffxiv-ability-header-divider);
+  box-shadow: none;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-tags .tag {
+  border-color: var(--ffxiv-gold);
+  background: transparent;
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-limitations .checkmark {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-limitations input[type=checkbox]:checked + .checkmark {
+  background: var(--theme-btn) !important;
+  border-color: var(--ffxiv-gold-dark) !important;
+  box-shadow: none;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-limitations input[type=checkbox]:checked + .checkmark::after {
+  background: var(--ffxiv-ink);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-roll-button,
+.ffxiv.actor.npc.paper_theme .actor-player-abilities .ability-marker-button,
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .move-buttons button {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .abilities-empty-hint {
+  border-color: var(--theme-line);
+  background: var(--theme-field);
+  color: var(--ffxiv-muted);
+}
+
+.ffxiv.actor.paper_theme .job-resource-row {
+  border-color: var(--theme-line);
+  background: var(--theme-card);
+}
+
+.ffxiv.actor.paper_theme .job-resource-label {
+  color: var(--ffxiv-ability-label);
+}
+
+.ffxiv.actor.paper_theme .job-resource-count,
+.ffxiv.actor.paper_theme .job-resource-boxes .checkmark {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .job-resource-boxes input[type=checkbox]:checked + .checkmark {
+  background: var(--theme-btn) !important;
+  border-color: var(--ffxiv-gold-dark) !important;
+  box-shadow: none;
+}
+
+.ffxiv.actor.character.paper_theme .ability-quick-tabs {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+  box-shadow: 0 3px 8px var(--theme-shadow-warm), inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor.character.paper_theme .ability-quick-tabs .sub-tab {
+  border-color: var(--ffxiv-gold);
+  background: radial-gradient(circle at 35% 28%, var(--theme-tab-highlight) 0%, var(--ffxiv-paper) 55%, var(--ffxiv-paper-dark) 100%);
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor.character.paper_theme .ability-quick-tabs .sub-tab.active {
+  border-color: var(--ffxiv-gold-dark);
+  background: radial-gradient(circle at 35% 28%, var(--theme-tab-highlight-active) 0%, var(--ffxiv-gold-light) 55%, var(--ffxiv-gold) 100%);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-40), 0 0 5px var(--theme-gold-glow);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .modern-panel {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-card {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-card);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities:not(.actor-companions) .abilities-tab-content.modern-panel {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-card-info {
+  background: var(--theme-card-head);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-header {
+  border-bottom-color: var(--ffxiv-ability-header-divider);
+  box-shadow: none;
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-roll-button,
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-marker-button,
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .pet-ability-roll-button {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-roll-button::before,
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .pet-ability-roll-button::before {
+  background: linear-gradient(to right, var(--theme-sheen-40) 0%, var(--theme-sheen-12) 55%, rgba(255, 255, 255, 0) 100%);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-roll-button:hover,
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .actor-abilities .ability-marker-button:hover,
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .pet-ability-roll-button:hover {
+  color: var(--theme-button-hover-text) !important;
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .abilities-sub-tabs .sub-tab {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-tab);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-50);
+}
+
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .abilities-sub-tabs .sub-tab.active {
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-35);
+}
+
+.paper_theme .actor-abilities .ability-card .effect :is(p, li) strong {
+  color: inherit;
+}
+
+.paper_theme .actor-abilities .ability-card .effect .ffxiv-abi {
+  color: var(--ffxiv-blue-dark);
+  font-weight: 700;
+}
+
+.paper_theme .actor-abilities .ability-card .effect .ffxiv-att {
+  color: var(--ffxiv-red-bright);
+  font-weight: 700;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-details {
+  display: block;
+  padding: 3px 8px 4px 6px;
+  background: var(--theme-card-head);
+  line-height: 1.35;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .detail {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  margin: 0 12px 1px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  color: var(--ffxiv-ink);
+  white-space: normal;
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .detail .ffxiv-class-summary__ability-challenge-highlight {
+  margin-left: 0;
+}
+
+/* Combo chain */
+.ffxiv.actor:is(.character, .npc).paper_theme .actor-player-abilities .ability-details .detail.combo-chain {
+  display: none;
+}
+
+/* Marker preview */
+.ffxiv.actor.npc.paper_theme .actor-player-abilities .ability-card.has-markers .ability-marker-read-preview {
+  border-color: var(--theme-line);
+  background: var(--theme-field);
+}
+
+.ffxiv.actor.npc.paper_theme .actor-player-abilities .ability-card.has-markers .ability-marker-preview-heading {
+  border-bottom-color: var(--theme-line);
+  color: var(--ffxiv-ink);
+}
+
+/* Ability card icons */
+.ffxiv.actor:is(.character, .npc, .pet).paper_theme .ability-card .ability-icon {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  outline: 0;
+  background: none;
+}

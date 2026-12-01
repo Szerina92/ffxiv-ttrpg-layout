@@ -1,0 +1,13 @@
+<div class="ffxiv-adventurer__minion-grid">
+  {{> ffxivAdventurerFortune}}
+  {{#each slots as |minion|}}
+    {{#if minion}}
+      <div class="ffxiv-adventurer__minion-slot" data-ffxiv-item-action data-item-id="{{minion._id}}" data-ffxiv-tooltip>
+        <img src="{{minion.img}}" alt="{{minion.name}}">
+        <button type="button" class="ability-delete ffxiv-adventurer__delete ffxiv-adventurer__minion-delete" data-item-id="{{minion._id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    {{else}}
+      <div class="ffxiv-adventurer__minion-slot ffxiv-adventurer__minion-slot--empty"></div>
+    {{/if}}
+  {{/each}}
+</div>

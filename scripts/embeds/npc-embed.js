@@ -1,16 +1,19 @@
 /* NPC Embed */
 
 import { localize } from "../i18n.js";
-import { buildAbilityCardData } from "../sheets/class-summary-data.js";
+import { buildAbilityCardData } from "../sheets/class-summary/class-summary-data.js";
 import { embedPattern, enrichEmbed, normalizePosition, pickPosition } from "../utils/enricher-options.js";
 import { enrich } from "../utils/enrich.js";
 import { renderElement } from "../utils/render.js";
 import { numberOr, text } from "../utils/values.js";
 import { defensePattern, defenseTerms } from "../utils/defense-terms.js";
-import { scheduleDoubleBalance } from "./npc-embed-balance.js";
-import { ATTRIBUTES, CHECK_ABBREVIATIONS } from "../utils/ability-data.js";
+import { activateDoubleBalance } from "./npc-embed-balance.js";
+import { abilityCheck, ATTRIBUTES, CHECK_ABBREVIATIONS } from "../utils/ability-data.js";
 
 const TEMPLATE = "modules/ffxiv-ttrpg-layout/templates/embeds/npc-embed.hbs";
+const TACTICS_TEMPLATE = "modules/ffxiv-ttrpg-layout/templates/embeds/npc-tactics.hbs";
+
+const MARKER_BOX = "[data-ffxiv-marker-uuid]";
 
 const NPC_SIZE_GRIDS = { small: "1x1", medium: "1x1", large: "2x2", huge: "3x3", colossal: "4x4" };
 
@@ -27,8 +30,8 @@ function getNpcSizeGrid(sizeValue, actor) {
 }
 
 function formatAbilityCheck(value) {
-  const check = text(value);
-  return CHECK_ABBREVIATIONS[check] ?? check;
+  const check = abilityCheck(value);
+  return CHECK_ABBREVIATIONS[check] ?? (check ? localize(check) : "");
 }
 
 function formatCrValue(value) {
@@ -122,26 +125,63 @@ async function buildAbilityDetailData(item, { checkModifier = "", depth = 0 } = 
     detailPart(localize("FFXIV.Abilities.Challenge"), challenge, { crValue: formatCrValue(challenge) }),
   );
 
-  addLine(localize("FFXIVTTRPGLayout.NPC.Origin"), system.origin);
+  addLine(localize("FFXIV.Abilities.Origin"), system.origin);
   addLine(localize("FFXIV.Abilities.MarkerArea"), system.marker_area);
   addLine(localize("FFXIV.Abilities.MarkerTrigger"), system.marker_trigger);
+  addLine(localize("FFXIV.Abilities.MarkerRemoval"), system.marker_removal);
   await appendRichTextLine(lines, localize("FFXIV.Abilities.MarkerEffect"), system.marker_effect, item, depth);
   await appendRichTextLine(lines, localize("FFXIV.Abilities.BaseEffect"), system.base_effect, item, depth);
   await appendRichTextLine(lines, localize("FFXIV.Abilities.DirectHit"), system.direct_hit, item, depth);
-  await appendRichTextLine(lines, localize("FFXIVTTRPGLayout.NPC.Limitations"), system.limitations, item, depth);
+  await appendRichTextLine(lines, localize("FFXIV.Abilities.Limitations"), system.limitations, item, depth);
 
-  const statuses = Array.isArray(system.status_effects) ? system.status_effects.filter(Boolean) : [];
-  if (statuses.length) addLine(localize("FFXIVTTRPGLayout.NPC.StatusEffects"), statuses.join(", "));
   addLine(localize("FFXIV.Abilities.StatusEffect"), system.status_effect);
 
   return lines;
 }
 
 /* -------------------------------------------- */
+/*  Marker previews                             */
+/* -------------------------------------------- */
+
+function markersOf(item) {
+  const { markers, marker } = item?.system ?? {};
+  return Array.isArray(markers) && markers.length ? markers : marker ? [marker] : [];
+}
+
+function drawMarker(box, step = 0) {
+  const markers = markersOf(fromUuidSync(box.dataset.ffxivMarkerUuid));
+  const preview = box.querySelector(".ability-marker-read-preview");
+  if (!markers.length || !preview) return;
+  const index = (Number(preview.dataset.index) + step + markers.length) % markers.length;
+  preview.dataset.index = String(index);
+  preview.querySelector(".ability-marker-number").textContent = String(index + 1);
+  try {
+    game.ffxivttrpg?.renderMarkerPreview(preview.querySelector("canvas"), markers[index], true);
+  } catch (error) {
+    console.warn("FFXIV TTRPG Layout | Unable to draw marker preview", error);
+  }
+}
+
+export function renderNpcEmbeds(element, { signal }) {
+  const scope = element.firstElementChild ? element : element.closest("p")?.nextElementSibling;
+  if (!scope) return;
+  for (const box of scope.querySelectorAll(MARKER_BOX)) drawMarker(box);
+  for (const root of scope.querySelectorAll(".ffxiv-actor-embed--double")) activateDoubleBalance(root, signal);
+  scope.addEventListener("click", event => {
+    const button = event.target.closest(".ability-marker-cycle");
+    const box = button?.closest(MARKER_BOX);
+    if (!box) return;
+    event.preventDefault();
+    event.stopPropagation();
+    drawMarker(box, Number(button.dataset.direction));
+  }, { signal });
+}
+
+/* -------------------------------------------- */
 /*  Embed data                                  */
 /* -------------------------------------------- */
 
-async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
+export async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
   const system = actor.system ?? {};
   const primary = system.primary_attributes ?? {};
   const secondary = system.secondary_attributes ?? {};
@@ -155,7 +195,7 @@ async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
   for (const item of Array.from(actor.items ?? [])) {
     if (item?.type === "trait") {
       const description = text(item.system?.description);
-      traits.push({ name: item.name ?? "", descriptionHtml: description ? await enrich(description, item, { depth }) : "" });
+      traits.push({ id: item.id, name: item.name ?? "", descriptionHtml: description ? await enrich(description, item, { depth }) : "" });
       continue;
     }
     if (item?.type === "limit_break") continue;
@@ -173,8 +213,11 @@ async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
       const card = await buildAbilityCardData(item, actor, { depth });
       if (!card) continue;
 
+      const markerCount = markersOf(item).length;
       const itemData = {
         ...card,
+        id: item.id,
+        markerPreview: markerCount ? { index: 0, number: 1, multiple: markerCount > 1 } : null,
         typeLabel: card.typeLabel ?? "",
         abilityDetail: await buildAbilityDetailData(item, { checkModifier: card.checkModifier, depth }),
         index,
@@ -191,6 +234,8 @@ async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
     uuid: actor.uuid,
     actorType: actor.type,
     name: actor.name ?? "",
+    threatRank: system.threat_rank ? localize(`FFXIV.ThreatRanks.${system.threat_rank}`) : "",
+    eliteFoe: system.elite_foe === true,
     sizeText: size ? `${localize("FFXIV.CharacterSheet.Size")}: ${size}${sizeGrid ? ` (${sizeGrid})` : ""}` : "",
     specieText: specie ? ` - ${specie}` : "",
     vigilance: numberOr(secondary.vigilance?.value, 0),
@@ -202,12 +247,13 @@ async function buildActorEmbedData(actor, { double = false, depth = 0 } = {}) {
       { label: localize("FFXIV.Attributes.MagicDefense"), value: numberOr(secondary.magic_defense?.value, 0) },
       {
         label: localize("FFXIV.Attributes.Speed"),
-        value: `${numberOr(secondary.speed?.value, 0)} ${text(secondary.speed?.unit) || localize("FFXIVTTRPGLayout.NPC.Squares")}`,
+        value: `${numberOr(secondary.speed?.value, 0)} ${text(secondary.speed?.unit) || localize("FFXIVTTRPGLayout.NPC.Squares")}`
+          + (system.speed_type ? ` (${localize(`FFXIV.SpeedTypes.${system.speed_type}`)})` : ""),
       },
     ],
     primaryStats: ATTRIBUTES.map(([label, key]) => {
       const value = numberOr(primary[key]?.value, 0);
-      return { label, value: value >= 0 ? `+${value}` : `${value}` };
+      return { key, label, value: value >= 0 ? `+${value}` : `${value}` };
     }),
     traits,
     abilityGroups,
@@ -234,17 +280,35 @@ export async function createActorEmbed(uuid, { label, position, double = false, 
   if (label) root.dataset.label = label;
   root.classList.add(double ? "ffxiv-actor-embed--double" : `ffxiv-actor-embed--float-${normalizePosition(position)}`);
 
-  if (double && data.doubleAbilityItems.length > 1) scheduleDoubleBalance(root);
   return root;
+}
+
+async function createActorTactics(uuid, { position, depth = 1 } = {}) {
+  const actor = await fromUuid(String(uuid ?? "").trim());
+  if (actor?.documentName !== "Actor" || actor.type !== "npc") return null;
+  const tactics = text(actor.system?.biography);
+  if (!tactics) return null;
+  return renderElement(TACTICS_TEMPLATE, {
+    uuid: actor.uuid,
+    position: normalizePosition(position),
+    tactics: await enrich(tactics, actor, { depth }),
+  });
+}
+
+export function createNpcEmbed(uuid, { label, options = [], depth = 1 } = {}) {
+  const lowered = options.map(option => option.toLowerCase());
+  if (lowered.includes("tactics")) return createActorTactics(uuid, { position: pickPosition(options), depth });
+  const double = lowered.includes("double");
+  return createActorEmbed(uuid, { label, position: double ? "center" : pickPosition(options), double, depth });
 }
 
 export function registerNPCEmbed() {
   CONFIG.TextEditor.enrichers.push({
     id: "ffxiv-actor-embed",
     pattern: embedPattern("FFXIVActor"),
-    enricher: (match, enrichOptions) => enrichEmbed(match, enrichOptions, ({ uuid, label, options, depth }) => {
-      const double = options.some(option => option.toLowerCase() === "double");
-      return createActorEmbed(uuid, { label, position: double ? "center" : pickPosition(options), double, depth });
-    }),
+    onRender: renderNpcEmbeds,
+    replaceParent: true,
+    enricher: (match, enrichOptions) => enrichEmbed(match, enrichOptions, ({ uuid, label, options, depth }) =>
+      createNpcEmbed(uuid, { label, options, depth })),
   });
 }

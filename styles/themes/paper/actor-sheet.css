@@ -1,0 +1,180 @@
+/* =========================================================
+   Paper Theme — Actor sheets
+   ========================================================= */
+
+.ffxiv.actor.paper_theme :is(.actor-attributes-tab, .actor-job-config) h2 {
+  color: var(--text-color);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .attribute-panel {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor.paper_theme .primary-attribute-card {
+  border-color: var(--theme-line);
+  background: var(--theme-card);
+}
+
+.ffxiv.actor.paper_theme .primary-roll-trigger {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--theme-btn);
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor.paper_theme .primary-roll-trigger i {
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor.paper_theme input.primary-attribute-input {
+  border-color: var(--ffxiv-gold-light);
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .secondary-attribute-card {
+  border-color: var(--theme-line);
+  background: var(--theme-card);
+}
+
+.ffxiv.actor.paper_theme .secondary-attribute-name {
+  color: var(--ffxiv-ability-label);
+}
+
+.ffxiv.actor.paper_theme input.secondary-attribute-input,
+.ffxiv.actor.paper_theme .secondary-attribute-input {
+  border-color: var(--ffxiv-gold-light);
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .secondary-attribute-modifier {
+  color: var(--ffxiv-ink);
+}
+
+.ffxiv.actor.paper_theme .secondary-attribute-unit {
+  color: var(--ffxiv-ability-label);
+}
+
+.ffxiv.actor.character.paper_theme .actor-companions .companions-sub-tab-content {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor.paper_theme .companions-empty-hint {
+  border-color: var(--theme-line);
+  background: var(--theme-field);
+  color: var(--ffxiv-muted);
+}
+
+.ffxiv.actor.paper_theme .ffxiv-fortune-row {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-card);
+  box-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .ffxiv-fortune-row input#ffxiv-fortune {
+  border-color: var(--ffxiv-gold-light);
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  box-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .actor-profile .profile-field-value,
+.ffxiv.actor.paper_theme .actor-profile .profile-short-text,
+.ffxiv.actor.paper_theme .actor-profile .profile-paragraph-block {
+  border-color: var(--theme-line);
+  background: var(--theme-field);
+}
+
+.ffxiv.actor.paper_theme .actor-titles .actor-titles-box {
+  border-color: var(--theme-line);
+  background: var(--theme-field);
+}
+
+.ffxiv.actor.paper_theme .ffxiv-gauge .gauge-label {
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .barrier-chip {
+  border-color: var(--ffxiv-gold);
+  background: var(--theme-tab);
+  color: var(--ffxiv-ink);
+  box-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .barrier-chip-label {
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .barrier-chip input.barrier-input {
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .sidebar-stat-summary {
+  border-color: var(--theme-line);
+  background: var(--theme-panel);
+  box-shadow: inset 0 0 0 1px var(--theme-sheen-45);
+}
+
+.ffxiv.actor.paper_theme .sidebar-stat-cell {
+  border-color: var(--ffxiv-gold-light);
+  background: var(--theme-tab);
+}
+
+.ffxiv.actor.paper_theme .sidebar-stat-label {
+  color: var(--ffxiv-ability-label);
+}
+
+.ffxiv.actor.paper_theme .sidebar-stat-value,
+.ffxiv.actor.paper_theme .sidebar-secondary-value {
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}
+
+.ffxiv.actor.paper_theme .sidebar-secondary-cell {
+  border-color: var(--theme-line);
+  background: var(--theme-card);
+}
+
+body.ffxiv-paper-theme .ffxiv.actor .inventory-item {
+  background: linear-gradient(180deg, var(--theme-slot-top) 60%, var(--theme-slot-bottom) 100%);
+  box-shadow: inset 0 0 0 1px var(--ffxiv-gold-light), inset 0 2px 4px var(--theme-shadow-warm);
+}
+
+body.ffxiv-paper-theme .ffxiv.actor .inventory-item:not(:has(img)) {
+  border-bottom-color: var(--ffxiv-gold-light);
+}
+
+body.ffxiv-paper-theme .ffxiv-inventory-context-menu {
+  background: var(--theme-card) !important;
+  border: 1px solid var(--ffxiv-gold) !important;
+  color: var(--ffxiv-ink) !important;
+}
+
+body.ffxiv-paper-theme .ffxiv.actor .gear-bonuses thead th {
+  background: var(--theme-gold-tint);
+}
+
+body.ffxiv-paper-theme .ffxiv.actor .actor-effects .effect-row,
+body.ffxiv-paper-theme .ffxiv.actor .actor-job-slot {
+  background: var(--theme-field);
+  border-color: var(--theme-line);
+}
+
+.ffxiv.actor:is(.character, .npc).paper_theme .charname input,
+.ffxiv.actor.npc.paper_theme .sheet-npc-header .charname h1 input {
+  border: 1px solid var(--ffxiv-gold-dark);
+  border-radius: 4px;
+  background: var(--theme-field);
+  color: var(--ffxiv-ink);
+  text-shadow: none;
+}

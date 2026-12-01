@@ -2,23 +2,21 @@
    Stylesheet entry point
    ========================================================= */
 
+/* 0. Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap");
+
 /* 1. Variables */
 @import url("variables.css");
 
 /* 2. Sheets */
 /* 2a. Journal */
-@import url("sheets/journal/base-and-header.css");
-@import url("sheets/journal/layout.css");
 @import url("sheets/journal/book-page.css");
 @import url("sheets/journal/typography.css");
 @import url("sheets/journal/callouts.css");
 @import url("sheets/journal/tables.css");
-@import url("sheets/journal/states-responsive.css");
 @import url("sheets/journal/editor-toolbar.css");
 @import url("sheets/journal/page-shared.css");
 @import url("sheets/journal/journal-shell.css");
-@import url("sheets/journal/quest-summary.css");
-@import url("sheets/journal/late-overrides.css");
 
 /* 2b. Class Summary */
 @import url("sheets/class-summary/header.css");
@@ -28,10 +26,14 @@
 @import url("sheets/class-summary/ability-cards.css");
 @import url("sheets/class-summary/empty-state.css");
 @import url("sheets/class-summary/editor.css");
-@import url("sheets/class-summary/editor-fields.css");
 @import url("sheets/class-summary/journal-page.css");
 @import url("sheets/class-summary/ability-card-regions.css");
-@import url("sheets/class-summary/late-overrides.css");
+
+/* 2c. Page sheets */
+@import url("sheets/quest/quest.css");
+@import url("sheets/pages/page-base.css");
+@import url("sheets/scenario/scenario.css");
+@import url("sheets/challenge/challenge.css");
 
 /* 3. Embeds */
 @import url("embeds/item-embed.css");
@@ -44,14 +46,24 @@
 /* 4. Table of Contents */
 @import url("toc/toc.css");
 
-/* 5. Themes */
+/* 5. Paper Theme */
 @import url("themes/paper/tokens.css");
-@import url("themes/eorzea/tokens.css");
-@import url("themes/common/actor-abilities.css");
-@import url("themes/common/actor-sheet.css");
-@import url("themes/common/actor-npc.css");
-@import url("themes/common/actor-pet.css");
-@import url("themes/common/item-sheets.css");
-@import url("themes/common/chat-cards.css");
-@import url("themes/common/hotbar-tooltip.css");
-@import url("themes/common/rule-tooltip.css");
+@import url("themes/paper/actor-abilities.css");
+@import url("themes/paper/actor-sheet.css");
+@import url("themes/paper/actor-npc.css");
+@import url("themes/paper/actor-pet.css");
+@import url("themes/paper/item-sheets.css");
+@import url("themes/paper/paper-chat.css");
+@import url("themes/paper/hotbar-tooltip.css");
+@import url("themes/paper/rule-tooltip.css");
+
+/* 6. Actor sheets */
+@import url("sheets/sheet-window.css");
+@import url("sheets/adventurer/window.css");
+@import url("sheets/adventurer/adventurer-page.css");
+@import url("sheets/adventurer/abilities-page.css");
+@import url("sheets/adventurer/profile-page.css");
+@import url("sheets/adventurer/effects-page.css");
+@import url("sheets/adventurer/cards.css");
+@import url("sheets/adventurer/combo.css");
+@import url("sheets/npc/npc-sheet.css");

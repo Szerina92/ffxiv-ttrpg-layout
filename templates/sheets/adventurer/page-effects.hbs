@@ -1,0 +1,48 @@
+<div class="ffxiv-adventurer__effects-page">
+  <section class="ffxiv-adventurer__options">
+    <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--profile">{{localize "FFXIVTTRPGLayout.AdventurerSheet.GeneralOptions"}}</h2>
+    <div class="ffxiv-adventurer__fields ffxiv-adventurer__fields--options">
+      {{#each adventurer.options}}{{> ffxivAdventurerField}}{{/each}}
+    </div>
+  </section>
+
+  <div class="ffxiv-adventurer__effects-actions">
+    <a class="effect-control ffxiv-adventurer__effect-create" data-action="create" data-effect-type="passive">
+      <i class="fa-solid fa-plus"></i> {{localize "DOCUMENT.New" type=(localize "DOCUMENT.ActiveEffect")}}
+    </a>
+  </div>
+
+  {{#each adventurer.effectGroups as |group|}}
+    <section class="ffxiv-adventurer__effect-group">
+      <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--{{group.type}}">{{localize group.label}}</h2>
+      <ol class="ffxiv-adventurer__effect-list">
+        {{#each group.effects as |effect|}}
+          <li class="ffxiv-adventurer__effect{{#if effect.disabled}} is-disabled{{/if}}" data-effect-id="{{effect.id}}" data-parent-id="{{effect.parentId}}" data-parent-type="{{effect.parentType}}">
+            <img class="ffxiv-adventurer__effect-icon" src="{{#if effect.img}}{{effect.img}}{{else}}{{effect.icon}}{{/if}}" alt="">
+            <div class="ffxiv-adventurer__effect-meta">
+              <strong>{{effect.name}}</strong>
+              <span>{{localize "FFXIV.Item.Source"}}: {{effect.sourceName}}</span>
+            </div>
+            <span class="ffxiv-adventurer__effect-duration">{{#if effect.duration.label}}{{#unless (eq effect.duration.label "None")}}{{effect.duration.label}}{{/unless}}{{/if}}</span>
+            <div class="ffxiv-adventurer__effect-stack">
+              {{#if effect.ffxivStackable}}
+                <a class="effect-control" data-action="stack-decrease" data-tooltip="{{localize 'FFXIV.CharacterSheet.StackDecrease'}}">−</a>
+                {{#unless effect.ffxivNumberedIcon}}<span>{{effect.ffxivStackCount}}</span>{{/unless}}
+                <a class="effect-control" data-action="stack-increase" data-tooltip="{{localize 'FFXIV.CharacterSheet.StackIncrease'}}">+</a>
+              {{/if}}
+            </div>
+            <div class="ffxiv-adventurer__effect-controls">
+              {{#unless effect.ffxivLockedControls}}
+                <a class="effect-control" data-action="toggle" data-tooltip="{{localize 'FFXIV.CharacterSheet.ToggleEffect'}}"><i class="fa-solid {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+                <a class="effect-control" data-action="edit" data-tooltip="{{localize 'DOCUMENT.Update' type=(localize 'DOCUMENT.ActiveEffect')}}"><i class="fa-solid fa-pen"></i></a>
+                <a class="effect-control ffxiv-adventurer__effect-delete" data-action="delete" data-tooltip="{{localize 'DOCUMENT.Delete' type=(localize 'DOCUMENT.ActiveEffect')}}"><i class="fa-solid fa-xmark"></i></a>
+              {{/unless}}
+            </div>
+          </li>
+        {{/each}}
+      </ol>
+    </section>
+  {{else}}
+    <p class="ffxiv-adventurer__empty">{{localize "FFXIV.CharacterSheet.NoEffects"}}</p>
+  {{/each}}
+</div>

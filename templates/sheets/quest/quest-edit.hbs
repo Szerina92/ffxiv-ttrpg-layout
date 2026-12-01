@@ -1,0 +1,25 @@
+<div class="ffxiv-quest-edit">
+  <fieldset>
+    {{formGroup systemFields.level name="system.level" value=source.system.level}}
+    <div class="form-group">
+      <label>{{localize "FFXIVTTRPGLayout.Quest.FIELDS.questStyle.label"}}</label>
+      <div class="form-fields">
+        {{formInput systemFields.questStyle name="system.questStyle" value=source.system.questStyle localize=true}}
+        {{#if quest.style}}<img class="ffxiv-quest-edit__style" src="{{quest.style.image}}" alt="">{{/if}}
+      </div>
+    </div>
+    {{formGroup systemFields.image name="system.image" value=source.system.image}}
+    {{#if quest.image}}<img class="ffxiv-quest-edit__image" src="{{quest.image}}" alt="">{{/if}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "FFXIVTTRPGLayout.Quest.FIELDS.description.label"}}</legend>
+    {{> ffxivPageRich field=description}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{localize "FFXIVTTRPGLayout.Quest.FIELDS.objectives.label"}}</legend>
+    {{formGroup systemFields.hideObjectives name="system.hideObjectives" value=source.system.hideObjectives}}
+    {{> ffxivPageRich field=objectives}}
+  </fieldset>
+</div>

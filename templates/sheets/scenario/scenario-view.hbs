@@ -1,0 +1,10 @@
+<div class="ffxiv-scenario">
+  {{#each sections}}
+    <section class="ffxiv-frame ffxiv-scenario__section ffxiv-scenario__section--{{key}}">
+      <span class="ffxiv-frame__point ffxiv-frame__point--left" aria-hidden="true"></span>
+      <span class="ffxiv-frame__point ffxiv-frame__point--right" aria-hidden="true"></span>
+      <h2 class="ffxiv-frame__title"><span class="ffxiv-frame__gem" aria-hidden="true"></span>{{label}}<span class="ffxiv-frame__gem" aria-hidden="true"></span></h2>
+      {{> ffxivPageRich field=field class="ffxiv-scenario__content"}}
+    </section>
+  {{/each}}
+</div>

@@ -18,6 +18,9 @@
   --ffxiv-muted: #746f64;
   --ffxiv-black: #000000;
   --ffxiv-white: #ffffff;
+  --ffxiv-ink-brown: #3d2f20;
+  --ffxiv-ink-soft: #4b4740;
+  --ffxiv-ink-warm: #5e5544;
 
   /* =========================================================
      Gold / Primary Accent
@@ -52,6 +55,16 @@
      ========================================================= */
   --ffxiv-line: #c9c0aa;
   --ffxiv-line-burgundy: #d6b8ab;
+
+  /* =========================================================
+     Frames / Small Buttons
+     ========================================================= */
+  --ffxiv-frame-line: #80602d;
+  --ffxiv-frame-title: #5e4520;
+  --ffxiv-frame-dark: #5b4530;
+  --ffxiv-frame-on-dark: #efe6d2;
+  --ffxiv-button-surface: #f7ecd9;
+  --ffxiv-button-hover: #ecdcbf;
 
   /* =========================================================
      Text Editor / Callout Colors

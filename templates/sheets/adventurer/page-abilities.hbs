@@ -1,0 +1,34 @@
+{{> ffxivAdventurerTitle}}
+
+<nav class="ffxiv-adventurer__ability-tabs">
+  {{#each adventurer.abilityTabs}}
+    <button type="button" class="ffxiv-adventurer__ability-tab ffxiv-adventurer__ability-tab--{{key}}" data-ffxiv-group="abilities" data-ffxiv-tab="{{key}}">
+      {{label}}
+    </button>
+  {{/each}}
+</nav>
+
+{{#each adventurer.abilityTabs}}
+  <div class="ffxiv-adventurer__ability-panel ffxiv-adventurer__ability-panel--{{key}}" data-ffxiv-group="abilities" data-ffxiv-panel="{{key}}">
+    <div class="ffxiv-adventurer__scroll">
+      {{#if pets}}
+        <div class="ffxiv-adventurer__pets">
+          {{#each pets}}
+            <div class="ffxiv-adventurer__pet">
+              {{> ffxivPetCard pet=this}}
+              <button type="button" class="pet-remove ffxiv-adventurer__delete ffxiv-adventurer__pet-remove" data-item-id="{{id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          {{/each}}
+        </div>
+      {{else}}
+        <div class="ffxiv-adventurer__cards" data-ffxiv-sort-tab="{{key}}">
+          {{#each columns as |column|}}
+            <div class="ffxiv-adventurer__column">
+              {{#each column}}{{#if isTrait}}{{> ffxivAdventurerTrait}}{{else}}{{> ffxivAdventurerCombo}}{{/if}}{{/each}}
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+    </div>
+  </div>
+{{/each}}

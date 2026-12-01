@@ -1,1 +1,238 @@
-{}
+{
+  "TYPES": {
+    "JournalEntryPage": {
+      "ffxiv-ttrpg-layout.class-summary": "Résumé de classe",
+      "ffxiv-ttrpg-layout.scenario": "Trame de scénario",
+      "ffxiv-ttrpg-layout.extended-challenge": "Défi étendu",
+      "ffxiv-ttrpg-layout.quest": "Quête"
+    }
+  },
+  "FFXIVTTRPGLayout": {
+    "ClassSummary": {
+      "Title": "Résumé de classe",
+      "Introduction": "Introduction",
+      "RemoveJob": "Retirer le job",
+      "DropAnotherJob": "Déposez un autre job ici",
+      "SelectJobLevel": "Choisir le niveau du job",
+      "TraitsOtherEffects": "Traits et autres effets",
+      "ComboAbilities": "Compétences de combo",
+      "OnlyJobAccepted": "Seuls les objets de type Job sont acceptés.",
+      "Jobs": "Jobs",
+      "ClickToOpenEditor": "Cliquez ici pour ouvrir l'éditeur.",
+      "SongAbilities": "Compétences de chant",
+      "TechniqueAbilities": "Compétences de technique",
+      "NinjutsuAbilities": "Compétences de ninjutsu",
+      "PrimaryAbilities": "Compétences primaires",
+      "SecondaryAbilities": "Compétences secondaires",
+      "InstantAbilities": "Compétences instantanées"
+    },
+    "Ability": {
+      "SpecialCheck": "Spécial (d20, critique)"
+    },
+    "Open": "Ouvrir {name}",
+    "Item": {
+      "Price": "Prix"
+    },
+    "NPC": {
+      "Squares": "cases"
+    },
+    "Settings": {
+      "PagePointer": "Pointeur de page",
+      "PagePointerHint": "Affiche un pointeur à côté de la page active dans la liste des pages du journal.",
+      "PageChangeSound": "Son de changement de page",
+      "PageChangeSoundHint": "Joue un son de confirmation lors du passage à une autre page du journal.",
+      "PageChangeSoundVolume": "Volume du son de changement de page (%)",
+      "PaperTheme": "Thème papier",
+      "PaperThemeHint": "Remplace les thèmes de couleurs du système par un thème papier, inspiré du livre de règles du TTRPG.",
+      "PaperChatCards": "Cartes de chat papier",
+      "PaperChatCardsHint": "Affiche les cartes de compétences et de traits dans le chat avec un thème inspiré du livre de règles."
+    },
+    "Journal": {
+      "UnsupportedPageType": "Ce type de page n'est pas encore affiché par le Layout.",
+      "SheetTitle": "FFXIV TTRPG Layout : fiche de journal"
+    },
+    "Editor": {
+      "Text": "Éditeur de texte",
+      "Attack": "Attaque",
+      "Important": "Important",
+      "Note": "Note",
+      "Scenario": "Scénario",
+      "Example": "Exemple",
+      "Links": "Liens",
+      "AttackLink": "Lien d'attaque",
+      "AbilityLink": "Lien de compétence",
+      "NoLink": "Pas de lien (détection des compétences et traits)",
+      "HeaderColour": "Couleur de l'en-tête",
+      "TextColour": "Couleur du texte",
+      "Background": "Arrière-plan",
+      "Icon": "Icône",
+      "DarkBlue": "Bleu foncé",
+      "Red": "Rouge",
+      "Green": "Vert",
+      "LightBlue": "Bleu clair",
+      "White": "Blanc",
+      "Paperscroll": "Parchemin"
+    },
+    "Toc": {
+      "Title": "Table des matières",
+      "Other": "Autres",
+      "Empty": "Aucune entrée n'a encore été ajoutée à la table des matières.",
+      "EditToc": "Modifier la table des matières",
+      "StandardView": "Vue standard",
+      "TocView": "Vue table des matières",
+      "EditorTitle": "Table des matières : {pack}",
+      "EditorHint": "Choisissez quelles pages apparaissent dans la table des matières et avec quel rôle. Les sous-chapitres appartiennent à un chapitre ; les entrées appartiennent à un chapitre ou à un sous-chapitre. Les pages sans rôle ne sont pas listées.",
+      "Locked": "Ce compendium est verrouillé. Déverrouillez-le pour enregistrer les modifications.",
+      "Saved": "Table des matières enregistrée.",
+      "SaveError": "La table des matières n'a pas pu être enregistrée.",
+      "OpenError": "La page n'a pas pu être ouverte.",
+      "RoleNone": "— non listée —",
+      "Role": {
+        "chapter": "Chapitre",
+        "subchapter": "Sous-chapitre",
+        "entry": "Entrée"
+      },
+      "NoParent": "— aucun —",
+      "Column": {
+        "Page": "Page",
+        "Parent": "Parent",
+        "Label": "Nom affiché",
+        "Order": "Ordre",
+        "Headings": "H2"
+      },
+      "HeadingsTitle": "Lister les titres H2 de cette page comme entrées (pages de texte ; chapitres et sous-chapitres uniquement)."
+    },
+    "Table": {
+      "RollError": "Impossible de lancer la table."
+    },
+    "Rules": {
+      "Color": "Couleur",
+      "ColorHint": "Couleur du terme de cette règle partout où un texte le mentionne. Laisser vide pour l'apparence par défaut."
+    },
+    "AdventurerSheet": {
+      "Label": "FFXIV Layout : fiche d'aventurier",
+      "Adventurer": "Aventurier",
+      "NameRace": "Nom / Race",
+      "Max": "MAX",
+      "Current": "Actuel",
+      "MpRecovery": "Récupérez 2 PM à la fin de l'[Étape des aventuriers].",
+      "Items": "Objets",
+      "Mounts": "Montures",
+      "Songs": "Chants",
+      "Techniques": "Techniques",
+      "Combo": "Combo",
+      "GeneralOptions": "Options générales",
+      "Active": "Actif"
+    },
+    "Scenario": {
+      "hooks": "Accroches",
+      "obstacles": "Obstacles",
+      "solutions": "Solutions",
+      "dilemmas": "Dilemmes",
+      "causes": "Causes",
+      "outcomes": "Conséquences"
+    },
+    "Challenge": {
+      "Goal": "Objectif",
+      "AdvantageDiceHint": "Notez ici les dés d'avantage obtenus grâce aux tests d'assistance. Le groupe peut posséder un nombre illimité de dés d'avantage à tout moment. Les dés d'avantage inutilisés sont perdus à la fin du défi étendu.",
+      "Step": "Étape",
+      "StepActions": "Actions de l'étape",
+      "TotalRounds": "Total des rounds écoulés",
+      "Complete": "Terminé !",
+      "AddStep": "Ajouter une étape",
+      "RemoveStep": "Retirer l'étape",
+      "Summary": "Résumé du défi étendu",
+      "SummaryRound": "À chaque round, chaque membre du groupe effectue un test, dans l'ordre de son choix.",
+      "SummaryProgress": "Les tests de progression utilisent la caractéristique de l'étape et comptent pour les réussites requises.",
+      "SummaryAssist": "Les tests d'assistance utilisent n'importe quelle caractéristique primaire et rapportent un dé d'avantage à la place.",
+      "CRTable": "Niveau de difficulté",
+      "Easy": "Facile",
+      "Average": "Moyen",
+      "Hard": "Difficile",
+      "VeryHard": "Très difficile",
+      "ExtremelyHard": "Extrêmement difficile",
+      "NearlyImpossible": "Presque impossible",
+      "SimpleTask": "Tâche simple",
+      "AverageTask": "Tâche moyenne",
+      "ComplexTask": "Tâche complexe",
+      "FIELDS": {
+        "goal": {
+          "label": "Nom"
+        },
+        "deadline": {
+          "label": "Doit réussir avant la fin du round"
+        },
+        "deadlineRound": {
+          "label": "Round"
+        },
+        "outcomeByRounds": {
+          "label": "Le résultat varie selon le nombre de rounds écoulés"
+        },
+        "objective": {
+          "label": "Que cherchent à accomplir les aventuriers ?"
+        },
+        "steps": {
+          "label": "Étapes",
+          "element": {
+            "task": {
+              "label": "Tâche"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "actions": {
+              "label": "Caractéristique / ND"
+            },
+            "successesRequired": {
+              "label": "Réussites requises"
+            },
+            "successes": {
+              "label": "Réussites"
+            },
+            "failures": {
+              "label": "Échecs"
+            },
+            "rounds": {
+              "label": "Rounds écoulés"
+            }
+          }
+        }
+      }
+    },
+    "NPCSheet": {
+      "Label": "FFXIV Layout : fiche de PNJ",
+      "Statblock": "Profil de combat",
+      "Double": "Disposition double"
+    },
+    "Quest": {
+      "LevelPrefix": "Niv.",
+      "PlayerInformation": "Informations pour les joueurs",
+      "Styles": {
+        "sidequest": "Quête annexe",
+        "mainquest": "Quête principale",
+        "guildhest": "Opération de guilde",
+        "levequest": "Mandat"
+      },
+      "FIELDS": {
+        "level": {
+          "label": "Niveau de la quête"
+        },
+        "questStyle": {
+          "label": "Style de quête"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "objectives": {
+          "label": "Objectifs"
+        },
+        "hideObjectives": {
+          "label": "Masquer les objectifs"
+        }
+      }
+    }
+  }
+}

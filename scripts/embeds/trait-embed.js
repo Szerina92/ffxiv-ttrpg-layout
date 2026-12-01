@@ -1,6 +1,6 @@
 /* Trait Embed */
 
-import { buildTraitCardData } from "../sheets/class-summary-data.js";
+import { buildTraitCardData } from "../sheets/class-summary/class-summary-data.js";
 import { applyCardEmbedOptions } from "../utils/card-embed.js";
 import { embedPattern, enrichEmbed } from "../utils/enricher-options.js";
 import { renderElement } from "../utils/render.js";

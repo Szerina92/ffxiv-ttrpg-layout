@@ -1,0 +1,12 @@
+<div class="ffxiv-actor-embed__ability-header">
+  <div class="ffxiv-actor-embed__item-name">{{name}}</div>
+  {{#if typeLabel}}<div class="ffxiv-actor-embed__ability-tags">{{typeLabel}}</div>{{/if}}
+</div>
+<div class="ffxiv-actor-embed__ability-body">
+  {{> ffxivNpcAbilityDetail}}
+  {{#if markerPreview}}
+    <div class="ffxiv-actor-embed__marker" data-ffxiv-marker-uuid="{{uuid}}">
+      {{> "systems/ffxiv/templates/actor/parts/actor-marker-preview.hbs"}}
+    </div>
+  {{/if}}
+</div>

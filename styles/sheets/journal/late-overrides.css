@@ -1,8 +1,0 @@
-/* Journal prose */
-.ffxiv-journal__text {
-  font-family: "Noto Serif", serif;
-}
-
-.ffxiv-journal-sheet :is(.journal-header, .journal-entry-header):not(.journal-entry-sidebar *, .window-header *, .journal-entry-page *) {
-  display: none;
-}

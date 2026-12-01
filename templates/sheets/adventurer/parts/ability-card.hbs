@@ -1,0 +1,42 @@
+<article class="ffxiv-adventurer-card{{#if manyUses}} ffxiv-adventurer-card--many-uses{{/if}}" data-item-id="{{item._id}}">
+  <header class="ffxiv-adventurer-card__head">
+    <button type="button" class="ffxiv-adventurer-card__icon" data-ffxiv-item-action data-item-id="{{item._id}}" aria-label="{{card.name}}">
+      <img src="{{card.img}}" alt="">
+    </button>
+    <div class="ffxiv-adventurer-card__title">
+      <strong class="ffxiv-adventurer-card__name">{{card.name}}</strong>
+      {{#if card.typeLabel}}<em class="ffxiv-adventurer-card__tags">{{card.typeLabel}}</em>{{/if}}
+    </div>
+    {{> ffxivAdventurerUses item}}
+    <button type="button" class="ability-delete ffxiv-adventurer__delete" data-item-id="{{item._id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>
+  </header>
+
+  <div class="ffxiv-adventurer-card__data">
+    {{#if card.condition}}<div><b>{{localize "FFXIV.Abilities.Condition"}}:</b> {{{card.condition}}}</div>{{/if}}
+    {{#if card.trigger}}<div><b>{{localize "FFXIV.Abilities.Trigger"}}:</b> {{card.trigger}}</div>{{/if}}
+    {{#if card.cost}}<span><b>{{localize "FFXIV.Abilities.Cost"}}:</b> {{card.cost}}</span>{{/if}}
+    {{#if card.target}}<span><b>{{localize "FFXIV.Abilities.Target"}}:</b> {{card.target}}</span>{{/if}}
+    {{#if card.range}}<span><b>{{localize "FFXIV.Abilities.Range"}}:</b> {{card.range}}</span>{{/if}}
+    {{#if card.check}}
+      <span><b>{{localize "FFXIV.Abilities.Check"}}:</b>
+        {{#if card.isSpecialCheck}}{{card.checkDisplay}}{{else}}<span class="ffxiv-adventurer-card__accent">{{card.check}}</span> {{card.checkModifier}}{{/if}}
+      </span>
+    {{/if}}
+    {{#if card.challenge}}
+      <span><b>{{localize "FFXIV.Abilities.Challenge"}}:</b>
+        {{#each card.challengeParts}}{{#if highlight}}<span class="ffxiv-adventurer-card__accent">{{text}}</span>{{else}}{{text}}{{/if}} {{/each}}
+      </span>
+    {{/if}}
+  </div>
+
+  <div class="ffxiv-adventurer-card__body">
+    {{#if card.baseEffect}}<div><b>{{localize "FFXIV.Abilities.BaseEffect"}}:</b> {{{card.baseEffect}}}</div>{{/if}}
+    {{#if comboNames.length}}<div><b>{{localize "FFXIVTTRPGLayout.AdventurerSheet.Combo"}}:</b> {{#each comboNames}}{{#unless @first}}, {{/unless}}<span class="ffxiv-adventurer-card__combo">{{this}}</span>{{/each}}</div>{{/if}}
+    {{#if card.directHit}}<div><b>{{localize "FFXIV.Abilities.DirectHit"}}:</b> {{{card.directHit}}}</div>{{/if}}
+    {{#if card.markerArea}}<div><b>{{localize "FFXIV.Abilities.MarkerArea"}}:</b> {{card.markerArea}}</div>{{/if}}
+    {{#if card.markerTrigger}}<div><b>{{localize "FFXIV.Abilities.MarkerTrigger"}}:</b> {{card.markerTrigger}}</div>{{/if}}
+    {{#if card.markerEffect}}<div><b>{{localize "FFXIV.Abilities.MarkerEffect"}}:</b> {{{card.markerEffect}}}</div>{{/if}}
+    {{#if card.limitations}}<div><b>{{localize "FFXIV.Abilities.Limitations"}}:</b> {{card.limitations}}</div>{{/if}}
+    {{#if card.description}}<div class="ffxiv-adventurer-card__description">{{{card.description}}}</div>{{/if}}
+  </div>
+</article>

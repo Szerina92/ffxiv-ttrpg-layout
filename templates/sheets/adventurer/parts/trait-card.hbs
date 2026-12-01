@@ -1,0 +1,24 @@
+<article class="ffxiv-adventurer-card ffxiv-adventurer-card--trait{{#if manyUses}} ffxiv-adventurer-card--many-uses{{/if}}" data-item-id="{{item._id}}" data-ffxiv-sort-id="{{item._id}}">
+  <header class="ffxiv-adventurer-card__head">
+    <button type="button" class="ffxiv-adventurer-card__icon" data-ffxiv-item-action data-item-id="{{item._id}}" aria-label="{{card.name}}">
+      <img src="{{card.img}}" alt="">
+    </button>
+    <div class="ffxiv-adventurer-card__title">
+      <strong class="ffxiv-adventurer-card__name">{{#if item.flags.ffxiv.activeEffectLinked}}<span class="ffxiv-adventurer-card__active">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Active"}}</span>{{/if}}{{card.name}}</strong>
+      <span class="ffxiv-adventurer-card__kind">{{traitTags}}</span>
+    </div>
+    {{> ffxivAdventurerUses item}}
+    {{#if item.system.activable}}
+      <div class="ability-limitations ffxiv-adventurer-card__uses ffxiv-adventurer-card__activate">
+        <div class="limitation-wrapper">
+          <input type="checkbox" class="limitation active" data-item-id="{{item._id}}" {{#if item.system.active}}checked{{/if}}>
+          <span class="checkmark"></span>
+        </div>
+      </div>
+    {{/if}}
+    <button type="button" class="ability-delete ffxiv-adventurer__delete" data-item-id="{{item._id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}"><i class="fa-solid fa-xmark"></i></button>
+  </header>
+  <div class="ffxiv-adventurer-card__body">
+    {{#if card.description}}{{{card.description}}}{{else}}{{{card.baseEffect}}}{{/if}}
+  </div>
+</article>

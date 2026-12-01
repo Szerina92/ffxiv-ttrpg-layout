@@ -1,0 +1,33 @@
+<div class="{{cssClass}} character ffxiv-adventurer ffxiv-adventurer--{{adventurer.header.role}}">
+  <nav class="ffxiv-adventurer__pages" aria-label="{{localize 'FFXIVTTRPGLayout.AdventurerSheet.Label'}}">
+    {{#each adventurer.pages}}
+      <button type="button" class="ffxiv-adventurer__page-tab" data-ffxiv-group="page" data-ffxiv-tab="{{key}}">{{label}}</button>
+    {{/each}}
+  </nav>
+
+  <div class="ffxiv-adventurer__sheet">
+    <button type="button" class="actor-edit-toggle ffxiv-sheet-control ffxiv-adventurer__lock{{#if actorEditMode}} active{{/if}}"><i class="fa-solid {{#if actorEditMode}}fa-lock-open{{else}}fa-lock{{/if}}"></i></button>
+
+    <section class="ffxiv-adventurer__page ffxiv-adventurer__page--adventurer" data-ffxiv-group="page" data-ffxiv-panel="adventurer">
+      {{> ffxivAdventurerMain}}
+    </section>
+
+    <section class="ffxiv-adventurer__page ffxiv-adventurer__page--abilities" data-ffxiv-group="page" data-ffxiv-panel="abilities">
+      {{> ffxivAdventurerAbilities}}
+    </section>
+
+    <section class="ffxiv-adventurer__page ffxiv-adventurer__page--profile" data-ffxiv-group="page" data-ffxiv-panel="profile">
+      {{> ffxivAdventurerTitle}}
+      <div class="ffxiv-adventurer__scroll">
+        {{> ffxivAdventurerProfile}}
+      </div>
+    </section>
+
+    <section class="ffxiv-adventurer__page ffxiv-adventurer__page--effects" data-ffxiv-group="page" data-ffxiv-panel="effects">
+      {{> ffxivAdventurerTitle}}
+      <div class="ffxiv-adventurer__scroll">
+        {{> ffxivAdventurerEffects}}
+      </div>
+    </section>
+  </div>
+</div>

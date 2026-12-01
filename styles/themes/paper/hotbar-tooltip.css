@@ -1,0 +1,128 @@
+/* =========================================================
+   Paper Theme — Hotbar ability tooltip
+   ========================================================= */
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-tooltip {
+  padding: 0;
+  border: 2px solid var(--ffxiv-gold-dark);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ffxiv-paper-light) 82%, transparent);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+  color: var(--ffxiv-ink);
+  font: 14px/1.25 Arial, Helvetica, sans-serif;
+  text-shadow: none;
+  overflow: hidden;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-tooltip * {
+  text-shadow: none;
+}
+
+/* Region 1: header */
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-header {
+  align-items: center;
+  gap: 10px;
+  min-height: 0;
+  margin: 0;
+  padding: 6px 12px 6px 8px;
+  background: color-mix(in srgb, var(--ffxiv-paper-dark) 86%, transparent);
+  border-bottom: 2px solid var(--ffxiv-ability-header-divider);
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-header img {
+  flex-basis: 46px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-name {
+  margin: 0;
+  color: var(--ffxiv-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-type {
+  margin-top: 3px;
+  color: var(--ffxiv-ink);
+  font-size: 12.5px;
+  font-style: italic;
+}
+
+/* Region 2: data row */
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-details {
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1px 6px;
+  margin: 0;
+  padding: 4px 12px 5px;
+  background: color-mix(in srgb, var(--ffxiv-paper-dark) 86%, transparent);
+  border-bottom: 0;
+  color: var(--ffxiv-ability-label);
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-details dt {
+  color: var(--ffxiv-ink);
+  font-weight: 700;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-details dt::after {
+  content: ":";
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-details dd {
+  color: var(--ffxiv-ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* Region 3: body */
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-overview {
+  padding: 5px 12px 9px;
+  color: var(--ffxiv-ink);
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-section-label {
+  display: inline;
+  margin: 0 3px 0 0;
+  color: var(--ffxiv-ability-label);
+  font-weight: 700;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-section-label::after {
+  content: ":";
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-section {
+  display: block;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-section-content {
+  display: inline;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-section-content > p:first-child {
+  display: inline;
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-overview hr {
+  margin: 4px 0;
+  background: transparent;
+  height: 0;
+}
+
+/* Readiness note and separators */
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-readiness {
+  margin: 6px 12px 0;
+  color: var(--ffxiv-red-bright);
+}
+
+body.ffxiv-paper-theme .ffxiv-hotbar-ability-details dt:nth-of-type(even) {
+  padding-left: 0;
+  border-left: 0;
+}

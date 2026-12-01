@@ -1,0 +1,12 @@
+<div class="ffxiv-actor-embed__ability-detail">
+  {{#each abilityDetail}}
+    <p class="ffxiv-actor-embed__ability-detail-line">
+      {{#each parts}}
+        {{#if separator}}&#32;{{/if}}<strong>{{label}}:</strong>
+        {{#if rich}} {{{value}}}
+        {{else if crValue}} {{#each crValue}}{{#if highlight}}<span class="ffxiv-actor-embed__ability-value--blue-dark">{{text}}</span>{{else}}{{text}}{{/if}}{{/each}}
+        {{else}} <span class="{{valueClass}}">{{value}}</span>{{#if checkModifier}}<span class="ffxiv-actor-embed__ability-check-modifier">{{checkModifier}}</span>{{/if}}{{/if}}
+      {{/each}}
+    </p>
+  {{/each}}
+</div>

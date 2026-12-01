@@ -6,6 +6,7 @@ async function onClick(event) {
   const icon = event.target?.closest?.(SELECTOR);
   const uuid = (icon?.dataset.ffxivItemUuid ?? icon?.dataset.ffxivActorUuid)?.trim();
   if (!uuid) return;
+  if (icon.dataset.ffxivItemUuid && icon.closest(".ffxiv-adventurer__pets")) return;
 
   event.preventDefault();
   event.stopPropagation();

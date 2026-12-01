@@ -1,6 +1,7 @@
 /* Ability and Trait detection */
 
-import { isAutoLinksEnabled, isModuleThemeEnabled } from "../settings.js";
+import { getDetectionTerms } from "../detection-terms.js";
+import { isPaperThemeEnabled } from "../settings.js";
 import { isAbilityType } from "./ability-data.js";
 
 const MIN_LENGTH = 3;
@@ -9,7 +10,7 @@ const LINK_CLASS = "ffxiv-auto-link";
 const SKIP = [
   "a", "button", "input", "textarea", "select", "code", "h1", "h2", "h3", "h4",
   ".inline-roll", ".ffxiv-rule-reference", ".ffxiv-nolink", `.${MARK_CLASS}`,
-  ".detail > strong", ".effect > strong", ".ffxiv-class-summary__ability-label",
+  ".detail > strong", ".effect > strong", ".ffxiv-actor-embed__ability-detail-line > strong", ".ffxiv-class-summary__ability-label", ".ffxiv-adventurer-card b",
 ].join(", ");
 
 const ALL_KINDS = new Set(["ability", "trait"]);
@@ -17,6 +18,9 @@ const NO_KINDS = new Set();
 const TRAIT_KINDS = new Set(["trait"]);
 
 const ACTOR_REGIONS = ".ability-details .detail, .ability-effects .effect, .ability-description";
+const ADVENTURER_REGIONS = ".ffxiv-adventurer-card__data, .ffxiv-adventurer-card__body";
+const NPC_REGIONS = ".ffxiv-actor-embed__ability-detail-line, .ffxiv-actor-embed__trait-detail";
+const NPC_FREE_REGIONS = ".ffxiv-npc__tactics:not(:has(prose-mirror))";
 const HOTBAR_REGIONS = ".ffxiv-hotbar-ability-details dd, .ffxiv-hotbar-ability-section-content";
 const HOTBAR_TOOLTIP = "aside.ffxiv-hotbar-ability-tooltip:not(.ffxiv-link-tooltip)";
 const RULE_SELECTOR = ".ffxiv-rule-reference";
@@ -36,6 +40,11 @@ function buildMatcher(entries) {
     const name = String(entry.name ?? "").trim();
     if (name.length < MIN_LENGTH || !entry.uuid || !entry.kind || byName.has(name)) continue;
     byName.set(name, { ...entry, name });
+  }
+  const named = new Map(byName);
+  for (const { term, target, priority } of getDetectionTerms()) {
+    const entry = named.get(target);
+    if (entry && term.length >= MIN_LENGTH && (priority || !byName.has(term))) byName.set(term, { ...entry, name: term });
   }
   if (!byName.size) return null;
 
@@ -163,15 +172,28 @@ function linkRegion(region, matcher, selfUuid, linkKinds = ALL_KINDS) {
 /*  Character sheet                             */
 /* -------------------------------------------- */
 
-export function linkActorSheet(root, actor) {
+function linkActorCards(root, actor, cardSelector, regions, freeRegions = null) {
   const matcher = buildMatcher(actor.items.map(item => ({ name: item.name, uuid: item.uuid, kind: kindOf(item.type) })));
   if (!matcher) return;
 
-  for (const card of root.querySelectorAll(".ability-card[data-item-id]")) {
+  for (const card of root.querySelectorAll(cardSelector)) {
     const item = actor.items.get(card.dataset.itemId);
     if (!item) continue;
-    for (const region of card.querySelectorAll(ACTOR_REGIONS)) linkRegion(region, matcher, item.uuid);
+    for (const region of card.querySelectorAll(regions)) linkRegion(region, matcher, item.uuid);
   }
+  if (freeRegions) for (const region of root.querySelectorAll(freeRegions)) linkRegion(region, matcher, null);
+}
+
+export function linkActorSheet(root, actor) {
+  linkActorCards(root, actor, ".ability-card[data-item-id]", ACTOR_REGIONS);
+}
+
+export function linkAdventurerSheet(root, actor) {
+  linkActorCards(root, actor, ".ffxiv-adventurer-card[data-item-id]", ADVENTURER_REGIONS);
+}
+
+export function linkNpcSheet(root, actor) {
+  linkActorCards(root, actor, ".ffxiv-npc [data-item-id]:is(.ffxiv-actor-embed__ability-block, .ffxiv-actor-embed__item-block)", NPC_REGIONS, NPC_FREE_REGIONS);
 }
 
 /* -------------------------------------------- */
@@ -179,7 +201,7 @@ export function linkActorSheet(root, actor) {
 /* -------------------------------------------- */
 
 export function linkClassSummary(root) {
-  if (!isAutoLinksEnabled() || !root) return;
+  if (!root) return;
 
   const cards = [...root.querySelectorAll("[data-ffxiv-card-uuid]")];
   const entries = cards.map(card => ({
@@ -227,7 +249,7 @@ export function activateHotbarDetection() {
   }, true);
 
   new MutationObserver(mutations => {
-    if (!isAutoLinksEnabled() || !isModuleThemeEnabled()) return;
+    if (!isPaperThemeEnabled()) return;
     for (const mutation of mutations) {
       for (const node of mutation.addedNodes) {
         if (node instanceof HTMLElement && node.matches(HOTBAR_TOOLTIP)) linkHotbarTooltip(node);

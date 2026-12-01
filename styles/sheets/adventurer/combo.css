@@ -1,0 +1,49 @@
+/* =========================================================
+   Adventurer Sheet — Ability combos
+   ========================================================= */
+
+.ffxiv-adventurer-combo {
+  position: relative;
+  min-width: 0;
+}
+
+.ffxiv-adventurer-combo__children {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin-left: 10px;
+  padding: 8px 0 0 16px;
+}
+
+.ffxiv-adventurer-combo__children > .ffxiv-adventurer-combo::before,
+.ffxiv-adventurer-combo__children > .ffxiv-adventurer-combo::after {
+  content: "";
+  position: absolute;
+  left: -16px;
+  border-radius: 4px;
+  background: var(--ffxiv-gold-dark);
+  opacity: .9;
+  pointer-events: none;
+}
+
+.ffxiv-adventurer-combo__children > .ffxiv-adventurer-combo::before {
+  top: 22px;
+  width: 16px;
+  height: 4px;
+}
+
+.ffxiv-adventurer-combo__children > .ffxiv-adventurer-combo::after {
+  top: -8px;
+  width: 4px;
+  bottom: -8px;
+}
+
+.ffxiv-adventurer-combo__children > .ffxiv-adventurer-combo:last-child::after {
+  bottom: auto;
+  height: 34px;
+}
+
+.ffxiv-adventurer-card__combo {
+  color: var(--ffxiv-red-heading);
+  font-weight: 700;
+}

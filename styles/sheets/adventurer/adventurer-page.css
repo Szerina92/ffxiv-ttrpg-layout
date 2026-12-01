@@ -1,0 +1,649 @@
+/* =========================================================
+   Adventurer Sheet — Adventurer page
+   ========================================================= */
+
+.ffxiv-adventurer__page--adventurer {
+  overflow-y: auto;
+}
+
+.ffxiv-adventurer__page--adventurer > :not(.ffxiv-adventurer__limit-break) {
+  flex: 0 0 auto;
+}
+
+/* Head */
+
+.ffxiv-adventurer__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 56px 10px 14px;
+}
+
+.ffxiv-adventurer__job-icon {
+  flex: 0 0 51px;
+  width: 51px;
+  height: 51px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ffxiv-adventurer__job-icon img {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.ffxiv-adventurer__identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ffxiv-adventurer__label {
+  color: var(--ffxiv-ability-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__identity-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ffxiv-adventurer__name {
+  font-size: 22px;
+}
+
+.ffxiv-adventurer__divider {
+  color: var(--ffxiv-gold-dark);
+  font-size: 18px;
+}
+
+.ffxiv-adventurer__race {
+  color: var(--ffxiv-ink-warm);
+  font-size: 16px;
+}
+
+.ffxiv-adventurer__identity-fields {
+  display: flex;
+  gap: 6px;
+}
+
+.ffxiv-adventurer__identity-fields input {
+  border: 0;
+  border-bottom: 1px dotted var(--ffxiv-gold-dark);
+  background: transparent;
+  color: var(--ffxiv-ink);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* Role band */
+
+.ffxiv-adventurer__band {
+  display: flex;
+  align-items: baseline;
+  gap: 13px;
+  min-height: 26px;
+  padding: 6px 16px 7px;
+  border-block: 2px solid var(--ffxiv-gold-dark);
+  background: var(--adv-pattern), var(--adv-role);
+  color: var(--adv-on-role);
+}
+
+.ffxiv-adventurer__level {
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(255, 255, 255, .55);
+}
+
+.ffxiv-adventurer__job {
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Portrait and attributes */
+
+.ffxiv-adventurer__core,
+.ffxiv-adventurer__resources-row {
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+}
+
+.ffxiv-adventurer__portrait {
+  padding: 11px;
+  border-right: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__portrait img {
+  display: block;
+  width: 100%;
+  height: 240px;
+  box-sizing: border-box;
+  border: 2px solid var(--ffxiv-gold);
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 4px var(--ffxiv-paper-light);
+  cursor: pointer;
+}
+
+.ffxiv-adventurer__attributes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 21px;
+  box-sizing: border-box;
+  height: 262px;
+  padding: 10px 18px 11px;
+  background: var(--adv-pattern), var(--adv-role-panel);
+  color: var(--adv-on-role);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+}
+
+.ffxiv-adventurer__attribute-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+
+.ffxiv-adventurer__attribute-heading {
+  position: relative;
+  margin-bottom: 5px;
+  padding-bottom: 3px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__attribute-heading::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--adv-role-line);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+}
+
+.ffxiv-adventurer__attribute {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  height: 37px;
+  padding: 2px 3px;
+  border-bottom: 0;
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+button.ffxiv-adventurer__attribute {
+  width: 100%;
+  height: 37px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 3px;
+  border-width: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-shadow: inherit;
+  font-size: 26px;
+  line-height: 1.1;
+  cursor: pointer;
+}
+
+button.ffxiv-adventurer__attribute:hover {
+  background: rgba(255, 255, 255, .12);
+  box-shadow: none;
+}
+
+.ffxiv-adventurer__attribute::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 5px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--adv-role-row);
+  pointer-events: none;
+}
+
+.ffxiv-adventurer__attribute-value {
+  font-size: 27px;
+  line-height: 1;
+}
+
+.ffxiv-adventurer__attribute--speed {
+  justify-content: flex-start;
+  gap: 6px;
+}
+
+/* MP, HP and barrier */
+
+.ffxiv-adventurer__resources-row {
+  border-top: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__resources {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(74px, 1fr));
+  border-right: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__resource {
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  border-right: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__resource--mp {
+  border-bottom: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__resource-max {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--ffxiv-white);
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .75);
+}
+
+.ffxiv-adventurer__resource--mp .ffxiv-adventurer__resource-max {
+  background: linear-gradient(180deg, #c06fae, #8e3f80);
+}
+
+.ffxiv-adventurer__resource--hp .ffxiv-adventurer__resource-max {
+  background: linear-gradient(180deg, #8ccf55, #4f9a2c);
+}
+
+.ffxiv-adventurer__resource-name {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__resource-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+
+.ffxiv-adventurer__resource-total {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ffxiv-adventurer__resource-current {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.ffxiv-adventurer__resource-current > span {
+  color: var(--ffxiv-ability-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer__resource-current input {
+  width: 46px;
+  height: auto;
+  border: 0;
+  border-bottom: 2px solid var(--ffxiv-gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ffxiv-ink);
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ffxiv.actor.character.actor-locked .ffxiv-adventurer__resource-current input[name="system.mana.value"] {
+  cursor: text;
+  opacity: 1;
+}
+
+.ffxiv-adventurer__resource-note {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0 10px;
+  border-bottom: 2px solid var(--ffxiv-gold-dark);
+  color: var(--ffxiv-ink);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* Inventory */
+
+.ffxiv-adventurer__inventory {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 8px 10px;
+}
+
+.ffxiv-adventurer__inventory-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  border-bottom: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__inventory-tabs button {
+  width: auto;
+  margin: 0;
+  padding: 3px 9px 3px;
+  border: 1px solid var(--ffxiv-gold);
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background: var(--ffxiv-paper-dark);
+  color: var(--ffxiv-ability-label);
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ffxiv-adventurer__inventory-tabs button.is-active {
+  margin-bottom: -2px;
+  padding: 3px 10px 4px;
+  border: 2px solid var(--ffxiv-gold-dark);
+  border-bottom: 2px solid var(--ffxiv-paper);
+  background: var(--ffxiv-paper-light);
+  color: var(--ffxiv-frame-title);
+  font-size: 14px;
+}
+
+.ffxiv-adventurer__inventory-tabs .ffxiv-adventurer__rest {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 3px auto;
+  padding: 2px 10px;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 6px;
+  background: var(--ffxiv-paper-light);
+  color: var(--ffxiv-frame-title);
+}
+
+.ffxiv-adventurer__inventory-tabs .ffxiv-adventurer__rest:hover {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--ffxiv-paper);
+}
+
+.ffxiv-adventurer__inventory-tabs .ffxiv-adventurer__rest i {
+  font-size: 11px;
+}
+
+.ffxiv-adventurer__inventory-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 111px;
+  overflow-y: auto;
+}
+
+.ffxiv-adventurer__inventory-panel[hidden] {
+  display: none;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__inventory-grid .inventory-item {
+  width: auto;
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__inventory-grid .item-icon {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__inventory-grid .item-shadow,
+.ffxiv-adventurer .ffxiv-adventurer__inventory-grid .item-shadow:hover {
+  box-shadow: none;
+}
+
+.ffxiv.actor.ffxiv-adventurer .ffxiv-adventurer__fortune {
+  grid-row: 3;
+  grid-column: 1 / span 3;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  min-height: 0;
+  align-self: stretch;
+  contain: size;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 6px;
+  background: var(--ffxiv-paper-light);
+  box-shadow: none;
+  color: var(--ffxiv-ability-label);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__fortune input {
+  flex: 0 1 44px;
+  width: 44px;
+  min-width: 0;
+  max-width: none;
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  line-height: 18px;
+  margin: 0 auto;
+  border: 0;
+  border-bottom: 2px solid var(--ffxiv-gold);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ffxiv-ink);
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+
+
+/* Gear */
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-summary {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-bonuses {
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 6px;
+  background: var(--ffxiv-paper-light);
+  color: var(--ffxiv-ink);
+  font-size: 12px;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-bonuses :is(th, td) {
+  padding: 1px 6px;
+  border-color: var(--ffxiv-gold-light);
+  text-align: center;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-bonuses thead th {
+  background: var(--ffxiv-paper-dark);
+  color: var(--ffxiv-ability-label);
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-bonuses thead img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+  border: 0;
+  border-radius: 4px;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-bonuses tbody td:first-child {
+  color: var(--ffxiv-ability-label);
+  text-align: left;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__gear .gear-summary-empty {
+  color: var(--ffxiv-ink-soft);
+}
+
+/* Slot grids */
+
+.ffxiv-adventurer__minion-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.ffxiv.actor.ffxiv-adventurer :is(.ffxiv-adventurer__inventory-grid .inventory-item, .ffxiv-adventurer__minion-slot) {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  border: 2px solid var(--ffxiv-gold);
+  border-radius: 6px;
+  background: var(--ffxiv-paper-dark);
+  box-shadow: inset 0 0 4px rgba(0, 0, 0, .18);
+}
+
+.ffxiv.actor.ffxiv-adventurer :is(.ffxiv-adventurer__inventory-grid .inventory-item, .ffxiv-adventurer__minion-slot)[data-item-id] {
+  cursor: pointer;
+}
+
+.ffxiv.actor.ffxiv-adventurer :is(.ffxiv-adventurer__inventory-grid .inventory-item, .ffxiv-adventurer__minion-slot)[data-item-id]:hover {
+  border-color: var(--ffxiv-gold-dark);
+  box-shadow: 0 0 0 1px var(--ffxiv-gold-light), 0 0 6px rgba(210, 182, 111, .9);
+}
+
+.ffxiv-adventurer__minion-slot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__minion-delete {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ffxiv-paper-light);
+  font-size: 9px;
+  line-height: 14px;
+}
+
+/* Limit Break */
+
+.ffxiv-adventurer__limit-break {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 10px 11px 13px;
+  border-top: 2px solid var(--ffxiv-gold-dark);
+}
+
+.ffxiv-adventurer__limit-break-list > * {
+  flex: 0 0 auto;
+}
+
+.ffxiv-adventurer__limit-break-list {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 3px 2px 0;
+}
+
+
+/* Resource steppers */
+
+.ffxiv-adventurer__stepper {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ffxiv-adventurer__stepper-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__step {
+  width: 16px;
+  height: 14px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 3px;
+  background: var(--ffxiv-paper-light);
+  color: var(--ffxiv-gold-dark);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__step:hover {
+  border-color: var(--ffxiv-gold-dark);
+  background: var(--ffxiv-gold-light);
+  color: var(--ffxiv-ink);
+}

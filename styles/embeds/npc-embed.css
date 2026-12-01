@@ -1,5 +1,9 @@
 /* NPC embed */
 
+enriched-content:is([enricher="ffxiv-embed"], [enricher="ffxiv-actor-embed"]) {
+  display: contents;
+}
+
 .ffxiv-actor-embed {
   display: block;
   width: min(100%, 760px);
@@ -14,9 +18,9 @@
 
 .ffxiv-actor-embed--npc {
   box-sizing: border-box;
-  width: 450px;
-  min-width: 450px;
-  max-width: 450px;
+  width: 440px;
+  min-width: 440px;
+  max-width: 440px;
   margin: 1.25rem auto;
   padding: var(--ffxiv-npc-container-padding);
   color: var(--ffxiv-npc-text);
@@ -41,8 +45,8 @@
 
 /* Optional positioning modifiers */
 .ffxiv-actor-embed--npc.ffxiv-actor-embed--float-left {
-  float: none;
-  margin: 1.25rem auto 1.25rem 0;
+  float: left;
+  margin: 1.25rem 24px 1.25rem 0;
 }
 
 .ffxiv-actor-embed--npc.ffxiv-actor-embed--float-center {
@@ -51,8 +55,8 @@
 }
 
 .ffxiv-actor-embed--npc.ffxiv-actor-embed--float-right {
-  float: none;
-  margin: 1.25rem 0 1.25rem auto;
+  float: right;
+  margin: 1.25rem 0 1.25rem 24px;
 }
 
 .ffxiv-actor-embed--npc .ffxiv-actor-embed__header {
@@ -93,8 +97,8 @@
 }
 
 .ffxiv-actor-embed--npc.ffxiv-actor-embed--double .ffxiv-actor-embed__stat-panel {
-  width: 450px;
-  max-width: 450px;
+  width: 440px;
+  max-width: 440px;
 }
 
 .ffxiv-actor-embed--npc .ffxiv-actor-embed__top-line {
@@ -425,6 +429,151 @@
 }
 
 .ffxiv-actor-embed--npc.ffxiv-actor-embed--double .ffxiv-actor-embed__stat-panel {
-  width: min(450px, 100%);
-  max-width: 450px;
+  width: min(440px, 100%);
+  max-width: 440px;
+}
+
+/* Ability body */
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__ability-body {
+  display: flex;
+  gap: 10px;
+}
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__ability-body > .ffxiv-actor-embed__ability-detail {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Markers */
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__marker {
+  flex: 0 0 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-read-preview {
+  position: relative;
+  height: 112px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 2px solid #3b3a38;
+  background: #1e1d1c;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-read-canvas canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 20px);
+  object-fit: contain;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-read-canvas {
+  height: 100%;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-preview-heading {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 2px;
+  background: rgba(20, 18, 16, .85);
+  color: var(--ffxiv-frame-on-dark);
+}
+
+.ffxiv-actor-embed--npc .ability-marker-read-preview .ability-marker-preview-heading h3 {
+  flex: 1 1 auto;
+  margin: 0;
+  border: 0;
+  color: inherit;
+  font-family: var(--ffxiv-npc-data-font);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-cycle {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ffxiv-frame-on-dark);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ffxiv-actor-embed--npc .ability-marker-cycle:hover {
+  background: rgba(239, 230, 210, .18);
+}
+
+/* Threat rank */
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__header {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__rank {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ffxiv-red-heading);
+  font-family: var(--ffxiv-display);
+  font-size: 18px;
+}
+
+.ffxiv-actor-embed--npc .ffxiv-actor-embed__rank img {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  object-fit: contain;
+}
+
+/* Tactics */
+
+.ffxiv-actor-tactics {
+  margin: 1.25rem 0;
+  color: var(--ffxiv-npc-text);
+  font-family: var(--ffxiv-npc-content-font);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.ffxiv-actor-tactics--left {
+  float: left;
+  width: calc(100% - 464px - 24px);
+  min-width: 200px;
+  margin: 1.25rem 24px 1.25rem 0;
+}
+
+.ffxiv-actor-tactics--right {
+  float: right;
+  width: calc(100% - 464px - 24px);
+  min-width: 200px;
+  margin: 1.25rem 0 1.25rem 24px;
+}
+
+.ffxiv-actor-tactics .ffxiv-actor-tactics__title {
+  margin: 0 0 4px;
+  padding: 0;
+  border: 0;
+  color: var(--ffxiv-red-heading);
+  font-family: var(--ffxiv-display);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant: small-caps;
+}
+
+.ffxiv-actor-tactics__text > :first-child {
+  margin-top: 0;
 }

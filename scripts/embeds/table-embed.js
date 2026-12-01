@@ -42,7 +42,7 @@ async function buildTableData(table, label, depth) {
     diceIcon: icon,
     description: table.description ? await enrich(table.description, table, { depth }) : "",
     rollLabel: localize("FFXIV.RollDialog.ButtonRoll"),
-    resultLabel: localize("FFXIVTTRPGLayout.Table.Result"),
+    resultLabel: localize("TABLE.Result"),
     results: await Promise.all(results.map(async result => ({
       id: result.id,
       rangeText: formatRange(result.range),

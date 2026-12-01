@@ -1,40 +1,5 @@
 /* NPC embed double layout */
 
-export function scheduleDoubleBalance(root) {
-  const tryBalance = () => {
-    if (!root.isConnected) return false;
-    balanceDoubleAbilities(root);
-    installDoubleBalanceObserver(root);
-    return true;
-  };
-
-  if (tryBalance()) return;
-
-  const host = document.body ?? document.documentElement;
-  if (!host) {
-    requestAnimationFrame(() => scheduleDoubleBalance(root));
-    return;
-  }
-
-  const mutationObserver = new MutationObserver(() => {
-    if (!tryBalance()) return;
-    mutationObserver.disconnect();
-  });
-
-  mutationObserver.observe(host, { childList: true, subtree: true });
-
-  let attempts = 0;
-  const frameAttempt = () => {
-    if (tryBalance()) {
-      mutationObserver.disconnect();
-      return;
-    }
-    if (++attempts < 12) requestAnimationFrame(frameAttempt);
-    else mutationObserver.disconnect();
-  };
-  requestAnimationFrame(frameAttempt);
-}
-
 function balanceDoubleAbilities(root) {
   const layout = root.querySelector('.ffxiv-actor-embed__double-layout');
   const primaryColumn = layout?.querySelector('.ffxiv-actor-embed__ability-column--primary');
@@ -94,29 +59,21 @@ function balanceDoubleAbilities(root) {
   layout.dataset.doubleSplitIndex = String(bestSplit);
 }
 
-function installDoubleBalanceObserver(root) {
-  if (typeof ResizeObserver === 'undefined') return;
-  if (root.__ffxivDoubleBalanceObserver) return;
-
-  let lastWidth = null;
-  let frame = null;
-  const observer = new ResizeObserver(() => {
-    if (frame) cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      frame = null;
-      if (!root.isConnected) {
-        observer.disconnect();
-        return;
-      }
-
-      const width = root.getBoundingClientRect().width;
-      if (!Number.isFinite(width)) return;
-      if (lastWidth !== null && Math.abs(width - lastWidth) < 0.5) return;
-      lastWidth = width;
-      balanceDoubleAbilities(root);
-    });
-  });
-
-  root.__ffxivDoubleBalanceObserver = observer;
+export function activateDoubleBalance(root, signal) {
+  let width = null;
+  let frame = 0;
+  const balance = () => {
+    frame = 0;
+    const next = root.getBoundingClientRect().width;
+    if (width !== null && Math.abs(next - width) < 0.5) return;
+    width = next;
+    balanceDoubleAbilities(root);
+  };
+  const observer = new ResizeObserver(() => { frame ||= requestAnimationFrame(balance); });
   observer.observe(root);
+  signal.addEventListener("abort", () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+  });
+  balance();
 }

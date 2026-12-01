@@ -1,26 +1,22 @@
 {
   "TYPES": {
     "JournalEntryPage": {
-      "ffxiv-ttrpg-layout.class-summary": "Class Summary"
+      "ffxiv-ttrpg-layout.class-summary": "Class Summary",
+      "ffxiv-ttrpg-layout.scenario": "Scenario Outline",
+      "ffxiv-ttrpg-layout.extended-challenge": "Extended Challenge",
+      "ffxiv-ttrpg-layout.quest": "Quest"
     }
   },
   "FFXIVTTRPGLayout": {
     "ClassSummary": {
       "Title": "Class Summary",
-      "PageTitle": "Page Title",
-      "DisplayPageTitle": "Display Page Title",
       "Introduction": "Introduction",
-      "EditIntroduction": "Edit Introduction",
       "RemoveJob": "Remove Job",
-      "RemoveJobFor": "Remove",
       "DropAnotherJob": "Drop another Job here",
       "SelectJobLevel": "Select Job level",
       "TraitsOtherEffects": "Traits & Other Effects",
       "ComboAbilities": "Combo abilities",
       "OnlyJobAccepted": "Only Items with the type Job are accepted.",
-      "Category": "Category",
-      "NoCategory": "No Category",
-      "IntroductionEmpty": "No introduction added.",
       "Jobs": "Jobs",
       "ClickToOpenEditor": "Click here to open the editor.",
       "SongAbilities": "Song Abilities",
@@ -33,30 +29,23 @@
     "Ability": {
       "SpecialCheck": "Special (d20, Critical)"
     },
+    "Open": "Open {name}",
     "Item": {
-      "OpenItem": "Open {name}",
       "Price": "Price"
     },
     "NPC": {
-      "OpenActor": "Open {name}",
-      "Squares": "squares",
-      "Origin": "Origin",
-      "Limitations": "Limitations",
-      "StatusEffects": "Status Effects"
+      "Squares": "squares"
     },
     "Settings": {
       "PagePointer": "Page Pointer",
-      "PagePointerHint": "Shows a pointer next to the active page in the Journal page list. With several windows open, it only appears where the page entry is visible.",
+      "PagePointerHint": "Shows a pointer next to the active page in the Journal Page list.",
       "PageChangeSound": "Page Change Sound",
-      "PageChangeSoundHint": "Plays the FFXIV confirmation sound when switching to another Journal page from the table of contents.",
+      "PageChangeSoundHint": "Plays a sound confirmation when switching to another Journal page.",
       "PageChangeSoundVolume": "Page Change Sound Volume (%)",
-      "PageChangeSoundVolumeHint": "Sets the FFXIV confirmation sound volume (0–100%).",
       "PaperTheme": "Paper Theme",
-      "PaperThemeHint": "Overrides core settings light/dark color scheme with a paper theme, inspired by the FFXIV TTRPG Rulebook. Does not work with the Blue Color Theme.",
-      "EorzeaTheme": "Eorzea Theme",
-      "EorzeaThemeHint": "Overrides core settings light/dark color scheme with a dark theme, inspired by the FFXIV game interface. Does not work with the Blue Color Theme. Switches the Paper Theme off.",
-      "AutoLinks": "Ability and Trait Detection (Experimental)",
-      "AutoLinksHint": "Finds the names of Abilities and Traits in the text of ability cards and marks them. Character sheet (Paper or Eorzea Theme): links with a tooltip. Hotbar tooltip (Paper or Eorzea Theme): Abilities highlighted, Traits as links with a tooltip. Class Summary: highlighted only. To exclude a passage, mark it with No Link in the X|V editor menu (class ffxiv-nolink)."
+      "PaperThemeHint": "Override system colour themes with a paper styled theme, inspired by the TTRPG Rulebook.",
+      "PaperChatCards": "Paper Chat Cards",
+      "PaperChatCardsHint": "Shows Ability and Trait cards in chat in a rulebook inspired theme."
     },
     "Journal": {
       "UnsupportedPageType": "This page type is not currently displayed by the Layout.",
@@ -67,37 +56,12 @@
       "Attack": "Attack",
       "Important": "Important",
       "Note": "Note",
-      "GM": "GM",
       "Scenario": "Scenario",
       "Example": "Example",
       "Links": "Links",
       "AttackLink": "Attack Link",
       "AbilityLink": "Ability Link",
       "NoLink": "No Link (Ability and Trait detection)",
-      "Quest": "Quest",
-      "QuestSummary": "Quest Summary",
-      "QuestTitlePlaceholder": "Quest Name",
-      "QuestName": "Quest Name",
-      "QuestStyle": "Quest Style",
-      "QuestStyleSideQuest": "Side Quest",
-      "QuestStyleMainQuest": "Main Quest",
-      "QuestStyleGuildhest": "Guildhest",
-      "QuestStyleLevequest": "Levequest",
-      "QuestPlayerInformation": "Player Information",
-      "QuestImage": "Image",
-      "QuestImagePreview": "Quest image preview",
-      "QuestRemoveImage": "Remove Image",
-      "QuestObjectives": "Objectives",
-      "QuestSave": "Save",
-      "QuestSummaryEditHint": "Double-click to edit this Quest Summary",
-      "QuestLevelPrefix": "Lv.",
-      "QuestSummaryDialogUnavailable": "The Quest Summary editor is unavailable in this Foundry version.",
-      "QuestDescriptionEmpty": "No description added.",
-      "QuestObjectivesEmpty": "No objectives added.",
-      "QuestEditDescription": "Edit Description",
-      "QuestEditObjectives": "Edit Objectives",
-      "QuestHideObjectives": "Hide",
-      "QuestSummaryPageUnavailable": "The Quest Summary editor could not determine the current Journal page.",
       "HeaderColour": "Header Colour",
       "TextColour": "Text Colour",
       "Background": "Background",
@@ -107,16 +71,7 @@
       "Green": "Green",
       "LightBlue": "Light Blue",
       "White": "White",
-      "Paperscroll": "Paperscroll",
-      "IconNone": "None",
-      "QuestAlignment": "Alignment",
-      "QuestAlignmentLeft": "Left",
-      "QuestAlignmentRight": "Right",
-      "QuestAlignmentCenter": "Center"
-    },
-    "Tag": {
-      "Trait": "Trait",
-      "Pet": "Pet"
+      "Paperscroll": "Paperscroll"
     },
     "Toc": {
       "Title": "Table of Contents",
@@ -145,16 +100,142 @@
         "Order": "Order",
         "Headings": "H2"
       },
-      "Save": "Save",
       "HeadingsTitle": "List the H2 headings of this page as entries (text pages; chapters and subchapters only)."
     },
     "Table": {
-      "Result": "Result",
       "RollError": "The table could not be rolled."
     },
     "Rules": {
       "Color": "Color",
       "ColorHint": "Color of this rule's term wherever a text mentions it. Leave empty for the default look."
+    },
+    "AdventurerSheet": {
+      "Label": "FFXIV Layout: Adventurer Sheet",
+      "Adventurer": "Adventurer",
+      "NameRace": "Name / Race",
+      "Max": "MAX",
+      "Current": "Current",
+      "MpRecovery": "Recover 2 MP at the end of the [Adventurer Step].",
+      "Items": "Items",
+      "Mounts": "Mounts",
+      "Songs": "Songs",
+      "Techniques": "Techniques",
+      "Combo": "Combo",
+      "GeneralOptions": "General Options",
+      "Active": "Active"
+    },
+    "Scenario": {
+      "hooks": "Hooks",
+      "obstacles": "Obstacles",
+      "solutions": "Solutions",
+      "dilemmas": "Dilemmas",
+      "causes": "Causes",
+      "outcomes": "Outcomes"
+    },
+    "Challenge": {
+      "Goal": "Goal",
+      "AdvantageDiceHint": "Keep track of advantage dice earned from assist checks here. There is no limit to the number of advantage dice the party may possess at any given time. Unused advantage dice are lost when the extended challenge is completed.",
+      "Step": "Step",
+      "StepActions": "Step Actions",
+      "TotalRounds": "Total Rounds Elapsed",
+      "Complete": "Complete!",
+      "AddStep": "Add Step",
+      "RemoveStep": "Remove Step",
+      "Summary": "Extended Challenge Summary",
+      "SummaryRound": "Each round, every party member makes one check, in any order.",
+      "SummaryProgress": "Progress checks use the step's attribute and count toward the successes required.",
+      "SummaryAssist": "Assist checks use any primary attribute and earn an advantage die instead.",
+      "CRTable": "Challenge Rating",
+      "Easy": "Easy",
+      "Average": "Average",
+      "Hard": "Hard",
+      "VeryHard": "Very Hard",
+      "ExtremelyHard": "Extremely Hard",
+      "NearlyImpossible": "Nearly Impossible",
+      "SimpleTask": "Simple Task",
+      "AverageTask": "Average Task",
+      "ComplexTask": "Complex Task",
+      "FIELDS": {
+        "goal": {
+          "label": "Name"
+        },
+        "deadline": {
+          "label": "Must succeed by the end of round"
+        },
+        "deadlineRound": {
+          "label": "Round"
+        },
+        "outcomeByRounds": {
+          "label": "Outcome changes depending on rounds elapsed"
+        },
+        "objective": {
+          "label": "What are the adventurers trying to accomplish?"
+        },
+        "advantageDice": {
+          "label": "FFXIV.RollDialog.AdvantageDice"
+        },
+        "steps": {
+          "label": "Steps",
+          "element": {
+            "task": {
+              "label": "Task"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "actions": {
+              "label": "Attribute / CR"
+            },
+            "successesRequired": {
+              "label": "Successes Required"
+            },
+            "successes": {
+              "label": "Successes"
+            },
+            "failures": {
+              "label": "Failures"
+            },
+            "rounds": {
+              "label": "Rounds Elapsed"
+            }
+          }
+        }
+      }
+    },
+    "NPCSheet": {
+      "Label": "FFXIV Layout: NPC Sheet",
+      "Statblock": "Statblock",
+      "Double": "Double layout"
+    },
+    "Quest": {
+      "LevelPrefix": "Lv.",
+      "PlayerInformation": "Player Information",
+      "Styles": {
+        "sidequest": "Side Quest",
+        "mainquest": "Main Quest",
+        "guildhest": "Guildhest",
+        "levequest": "Levequest"
+      },
+      "FIELDS": {
+        "level": {
+          "label": "Quest Level"
+        },
+        "questStyle": {
+          "label": "Quest Style"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "description": {
+          "label": "Description"
+        },
+        "objectives": {
+          "label": "Objectives"
+        },
+        "hideObjectives": {
+          "label": "Hide Objectives"
+        }
+      }
     }
   }
 }

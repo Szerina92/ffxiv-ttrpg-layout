@@ -2,10 +2,11 @@
 
 import { embedPattern, enrichEmbed, pickPosition } from "../utils/enricher-options.js";
 import { isAbilityType } from "../utils/ability-data.js";
+import { QUEST_PAGE_TYPE } from "../constants.js";
 import { createAbilityEmbed } from "./ability-embed.js";
 import { createItemEmbed } from "./item-embed.js";
 import { createTraitEmbed } from "./trait-embed.js";
-import { createActorEmbed } from "./npc-embed.js";
+import { createNpcEmbed, renderNpcEmbeds } from "./npc-embed.js";
 import { createPetEmbed } from "./pet-embed.js";
 import { createTableEmbed } from "./table-embed.js";
 
@@ -30,9 +31,11 @@ async function createEmbed({ uuid, label, options, depth }) {
       return createItemEmbed(uuid, { label, depth });
     case "Actor": {
       if (document.type === "pet") return createPetEmbed(uuid, { label, position, depth });
-      const double = options.some(option => option.toLowerCase() === "double");
-      return createActorEmbed(uuid, { label, position: double ? "center" : position, double, depth });
+      return createNpcEmbed(uuid, { label, options, depth });
     }
+    case "JournalEntryPage":
+      if (document.type !== QUEST_PAGE_TYPE) return null;
+      return document.toEmbed({ classes: position === "center" ? "" : position });
     case "RollTable":
       return createTableEmbed(uuid, { label, position, depth });
     default:
@@ -44,6 +47,8 @@ export function registerEmbed() {
   CONFIG.TextEditor.enrichers.push({
     id: "ffxiv-embed",
     pattern: embedPattern("FFXIV"),
+    onRender: renderNpcEmbeds,
+    replaceParent: true,
     enricher: (match, enrichOptions) => enrichEmbed(match, enrichOptions, createEmbed),
   });
 }

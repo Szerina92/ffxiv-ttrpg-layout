@@ -7,8 +7,7 @@ const SETTINGS = Object.freeze({
   pageChangeSound: "experimentalPageChangeSound",
   pageChangeSoundVolume: "experimentalPageChangeSoundVolume",
   paperTheme: "paperTheme",
-  eorzeaTheme: "eorzeaTheme",
-  autoLinks: "experimentalAutoLinks",
+  paperChatCards: "paperChatCards",
 });
 
 const getSetting = key => game.settings.get(MODULE_ID, key);
@@ -16,9 +15,7 @@ const getSetting = key => game.settings.get(MODULE_ID, key);
 export const isPagePointerEnabled = () => getSetting(SETTINGS.pagePointer) === true;
 export const isPageChangeSoundEnabled = () => getSetting(SETTINGS.pageChangeSound) === true;
 export const isPaperThemeEnabled = () => getSetting(SETTINGS.paperTheme) === true;
-export const isEorzeaThemeEnabled = () => !isPaperThemeEnabled() && getSetting(SETTINGS.eorzeaTheme) === true;
-export const isModuleThemeEnabled = () => isPaperThemeEnabled() || isEorzeaThemeEnabled();
-export const isAutoLinksEnabled = () => getSetting(SETTINGS.autoLinks) === true;
+export const isPaperChatCardsEnabled = () => getSetting(SETTINGS.paperChatCards) === true;
 export const getPageChangeSoundVolumePercent = () => Number(getSetting(SETTINGS.pageChangeSoundVolume));
 
 export function registerSettings({ onPagePointerChange } = {}) {
@@ -42,31 +39,21 @@ export function registerSettings({ onPagePointerChange } = {}) {
   });
 
   register(SETTINGS.pageChangeSoundVolume, "PageChangeSoundVolume", {
+    hint: "",
     type: Number,
     range: { min: 0, max: 100, step: 5 },
     default: 50,
   });
 
-  const switchOff = key => {
-    if (getSetting(key) === true) game.settings.set(MODULE_ID, key, false);
-  };
-
   register(SETTINGS.paperTheme, "PaperTheme", {
     type: Boolean,
     default: false,
     requiresReload: true,
-    onChange: enabled => enabled && switchOff(SETTINGS.eorzeaTheme),
   });
 
-  register(SETTINGS.eorzeaTheme, "EorzeaTheme", {
+  register(SETTINGS.paperChatCards, "PaperChatCards", {
     type: Boolean,
     default: false,
     requiresReload: true,
-    onChange: enabled => enabled && switchOff(SETTINGS.paperTheme),
-  });
-
-  register(SETTINGS.autoLinks, "AutoLinks", {
-    type: Boolean,
-    default: true,
   });
 }

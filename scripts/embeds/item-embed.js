@@ -1,7 +1,7 @@
 /* Item Embed */
 
 import { localize, localizeTags } from "../i18n.js";
-import { tidyRichText } from "../sheets/class-summary-data.js";
+import { tidyRichText } from "../sheets/class-summary/class-summary-data.js";
 import { makeCardDraggable } from "../utils/card-drag.js";
 import { enrich } from "../utils/enrich.js";
 import { embedPattern, enrichEmbed } from "../utils/enricher-options.js";
@@ -43,7 +43,7 @@ export async function createItemEmbed(uuid, { label, depth = 1 } = {}) {
     description: description ? await enrich(description, item, { depth }) : "",
   };
 
-  const root = await renderElement("modules/ffxiv-ttrpg-layout/templates/embeds/item-card.hbs", { card });
+  const root = await renderElement("modules/ffxiv-ttrpg-layout/templates/sheets/partials/ffxivCard.hbs", { card });
   if (!root) return null;
 
   root.classList.add("ffxiv-item-embed");

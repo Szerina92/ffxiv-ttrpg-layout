@@ -1,0 +1,22 @@
+<div class="ffxiv-class-summary-edit">
+  <fieldset>
+    <legend>{{localize "FFXIVTTRPGLayout.ClassSummary.Introduction"}}</legend>
+    {{> ffxivPageRich field=introduction}}
+  </fieldset>
+
+  <fieldset>
+    <legend>{{jobsLabel}}</legend>
+    {{#each selectedJobs}}
+      <div class="form-group">
+        <label>{{name}}</label>
+        <div class="form-fields">
+          {{#if level}}<span>LV {{level}}</span>{{/if}}
+          {{#if ../isEditable}}
+            <button type="button" class="icon fa-solid fa-trash" data-action="removeJob" data-job-uuid="{{uuid}}" aria-label="{{localize 'FFXIVTTRPGLayout.ClassSummary.RemoveJob'}}"></button>
+          {{/if}}
+        </div>
+      </div>
+    {{/each}}
+    <p class="hint"><i class="fa-solid fa-arrow-down"></i> {{localize "FFXIVTTRPGLayout.ClassSummary.DropAnotherJob"}}</p>
+  </fieldset>
+</div>

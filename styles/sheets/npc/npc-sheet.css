@@ -1,0 +1,467 @@
+/* =========================================================
+   NPC Sheet
+   ========================================================= */
+
+/* Window */
+
+.application.ffxiv-npc-sheet {
+  --layout-header-top: 3px;
+  --layout-header-left: 3px;
+  --layout-header-right: 3px;
+  --layout-header-padding: 3px 10px;
+  --layout-control-color: var(--ffxiv-npc-border);
+  --layout-control-gap: 2px;
+  --layout-minimized-color: var(--ffxiv-npc-text);
+  --layout-minimized-control-color: var(--ffxiv-npc-border);
+}
+
+.application.ffxiv-npc-sheet.ffxiv-npc-sheet--double > .window-header {
+  padding-right: calc(10px + var(--ffxiv-npc-extension-width));
+}
+
+.application.ffxiv-npc-sheet.minimized > .window-header {
+  border: var(--ffxiv-npc-container-border);
+  background: var(--ffxiv-npc-surface);
+}
+
+/* Frame */
+
+.ffxiv-npc-sheet {
+  --ffxiv-npc-extension-width: 440px;
+}
+
+.ffxiv-npc.ffxiv.sheet.actor {
+  height: 100%;
+  background: none;
+}
+
+.ffxiv-npc .ffxiv-npc__frame.ffxiv-actor-embed--npc {
+  display: flex;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 34px 0 10px;
+  line-height: 1.35;
+}
+
+.ffxiv-npc__main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ffxiv-npc-sheet--double .ffxiv-npc__main {
+  flex: 0 0 calc(100% - var(--ffxiv-npc-extension-width));
+}
+
+.ffxiv-npc__extension {
+  display: none;
+}
+
+.ffxiv-npc-sheet--double .ffxiv-npc__extension {
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  overflow-y: auto;
+  padding: 0 12px 0 var(--ffxiv-npc-content-inset);
+  border-left: 2px solid var(--ffxiv-npc-double-divider);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ffxiv-npc-section-divider) transparent;
+}
+
+/* Header */
+
+.ffxiv-npc__header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 var(--ffxiv-npc-content-inset) 8px;
+}
+
+.ffxiv-npc__portrait {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--ffxiv-npc-border);
+  border-radius: 6px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+.ffxiv-npc .ffxiv-npc__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  font-variant: small-caps;
+}
+
+.ffxiv-npc .ffxiv-npc__name input {
+  width: 100%;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px dashed var(--ffxiv-npc-section-divider);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  font-variant: small-caps;
+}
+
+.ffxiv-npc__rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+  color: var(--ffxiv-red-heading);
+  font-family: var(--ffxiv-display);
+  font-size: 18px;
+}
+
+.ffxiv-npc__rank-line {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ffxiv-npc__elite-icon {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  object-fit: contain;
+}
+
+.ffxiv-npc__elite {
+  padding: 1px 8px;
+  border: 1px solid var(--ffxiv-red-heading);
+  border-radius: 10px;
+  background: var(--ffxiv-paper-light);
+  font-family: var(--ffxiv-npc-data-font);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+/* Stat panel */
+
+.ffxiv-npc__resource {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ffxiv-npc .ffxiv-npc__resource input {
+  width: 44px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .5);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+}
+
+.ffxiv-npc button.ffxiv-actor-embed__primary-stat {
+  height: auto;
+  margin: 0;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ffxiv-white);
+  cursor: pointer;
+}
+
+.ffxiv-npc button.ffxiv-actor-embed__primary-stat:hover {
+  background: rgba(255, 255, 255, .1);
+}
+
+/* Edit fields */
+
+.ffxiv-npc :is(.ffxiv-actor-embed__top-line, .ffxiv-actor-embed__top-content) :is(input, select) {
+  width: 44px;
+  height: 20px;
+  min-height: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, .45);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  color-scheme: dark;
+}
+
+.ffxiv-npc :is(.ffxiv-actor-embed__top-line, .ffxiv-actor-embed__top-content) select {
+  width: auto;
+  min-width: 0;
+  padding-right: 0;
+  text-align: left;
+}
+
+.ffxiv-npc :is(.ffxiv-actor-embed__top-line, .ffxiv-actor-embed__top-content) :is(input, select):focus {
+  border-bottom-color: var(--ffxiv-npc-outline);
+  outline: none;
+}
+
+.ffxiv-npc .ffxiv-npc__resource select {
+  flex: 1 1 auto;
+  max-width: 90px;
+}
+
+.ffxiv-npc .ffxiv-npc__edit-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ffxiv-npc .ffxiv-npc__edit-line input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.ffxiv-npc .ffxiv-npc__short {
+  width: 30px;
+  text-align: center;
+}
+
+.ffxiv-npc label.ffxiv-actor-embed__primary-stat input {
+  width: 48px;
+  font-size: 18px;
+}
+
+.ffxiv-npc .ffxiv-npc__rank select {
+  width: auto;
+  height: 26px;
+  min-height: 0;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px dashed var(--ffxiv-npc-section-divider);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ffxiv-red-heading);
+  font-family: var(--ffxiv-display);
+  font-size: 18px;
+  text-align: right;
+}
+
+.ffxiv-npc label.ffxiv-npc__elite {
+  position: relative;
+  border-style: dashed;
+  opacity: .55;
+  cursor: pointer;
+}
+
+.ffxiv-npc label.ffxiv-npc__elite:has(input:checked) {
+  border-style: solid;
+  opacity: 1;
+}
+
+.ffxiv-npc label.ffxiv-npc__elite:has(input:focus-visible) {
+  outline: 1px solid var(--ffxiv-npc-outline);
+}
+
+.ffxiv-npc label.ffxiv-npc__elite input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ffxiv-npc .ffxiv-npc__create {
+  float: right;
+  margin: 2px 0 0;
+}
+
+.ffxiv-npc .ffxiv-npc__limitations {
+  flex: 0 0 auto;
+  gap: 3px;
+  align-self: center;
+}
+
+.ffxiv-npc__active {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--ffxiv-red-heading);
+  color: var(--ffxiv-white);
+  font-family: var(--ffxiv-npc-data-font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  vertical-align: 2px;
+}
+
+.ffxiv-npc .ffxiv-npc__limitations .checkmark {
+  border-color: var(--ffxiv-npc-border);
+}
+
+/* Tabs */
+
+.ffxiv-npc__tabs {
+  display: flex;
+  gap: 4px;
+  margin: 12px var(--ffxiv-npc-content-inset) 0;
+  border-bottom: 2px solid var(--ffxiv-npc-border);
+}
+
+.ffxiv-npc__tabs a {
+  padding: 4px 12px;
+  border: 1px solid var(--ffxiv-npc-section-divider);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+  background: #e6d0ae;
+  color: var(--ffxiv-npc-border);
+  font-family: var(--ffxiv-display);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant: small-caps;
+}
+
+.ffxiv-npc__tabs a.active {
+  margin-bottom: -2px;
+  border: 2px solid var(--ffxiv-npc-border);
+  border-bottom-color: var(--ffxiv-npc-surface);
+  background: var(--ffxiv-npc-surface);
+  color: var(--ffxiv-red-heading);
+}
+
+/* Body */
+
+.ffxiv-npc__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 12px 0 var(--ffxiv-npc-content-inset);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ffxiv-npc-section-divider) transparent;
+}
+
+.ffxiv-npc-sheet--double .ffxiv-npc__body:has(> .ffxiv-npc__list.active) {
+  overflow: hidden;
+}
+
+.ffxiv-npc__list {
+  position: relative;
+}
+
+.ffxiv-npc :is(.ffxiv-npc__list, .ffxiv-npc__extension) > .ffxiv-actor-embed__item-block {
+  padding: 7px 0 8px;
+  border-bottom: 3px solid var(--ffxiv-npc-section-divider);
+}
+
+.ffxiv-npc :is(.ffxiv-npc__list, .ffxiv-npc__extension) > :last-child {
+  border-bottom: 0;
+}
+
+.ffxiv-npc .ffxiv-actor-embed__ability-block.ability-card {
+  border-radius: 0;
+}
+
+.ffxiv-npc__item-button {
+  width: 22px;
+  margin: 0 6px 0 0;
+  padding: 0;
+  vertical-align: 2px;
+}
+
+.ffxiv-npc__item-button:is(.ability-delete, .move-up, .move-down) {
+  margin: 0 0 0 4px;
+}
+
+.ffxiv-npc__item-button.ability-delete {
+  color: var(--ffxiv-red-bright);
+}
+
+.ffxiv-npc__tactics {
+  padding-top: 10px;
+  font-family: var(--ffxiv-npc-content-font);
+  font-size: 14px;
+}
+
+.ffxiv-npc__effects {
+  padding-top: 8px;
+}
+
+.ffxiv-npc .actor-effects .effects-panel {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ffxiv-npc .actor-effects .effects-section-header {
+  border-bottom: 3px solid var(--ffxiv-npc-section-divider);
+}
+
+.ffxiv-npc .actor-effects .effects-section-header h3 {
+  border: 0;
+  color: var(--ffxiv-red-heading);
+  font-family: var(--ffxiv-display);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant: small-caps;
+  text-transform: none;
+}
+
+.ffxiv-npc .actor-effects :is(.effects-create, .effect-control) {
+  color: var(--ffxiv-npc-border);
+  text-shadow: none;
+}
+
+.ffxiv-npc .actor-effects :is(.effects-create, .effect-control):hover {
+  color: var(--ffxiv-red-heading);
+}
+
+.ffxiv-npc .actor-effects .effect-row {
+  border: 1px solid var(--ffxiv-npc-section-divider);
+  background: rgba(106, 74, 50, .08);
+  color: var(--ffxiv-npc-text);
+}
+
+.ffxiv-npc .actor-effects .effect-meta h4 {
+  border: 0;
+  color: var(--ffxiv-npc-ability-title);
+  font-family: var(--ffxiv-npc-content-font);
+  font-weight: 700;
+}
+
+.ffxiv-npc .actor-effects :is(.effect-meta p, .effect-duration, .effects-empty) {
+  color: var(--ffxiv-npc-border);
+}
+
+.ffxiv-npc .actor-effects :is(.effect-type, .effect-stack) {
+  border-color: var(--ffxiv-npc-section-divider);
+  color: var(--ffxiv-npc-border);
+}
+
+/* Marker buttons */
+
+.ffxiv-npc__marker-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ffxiv-npc__marker-buttons .ability-marker-button {
+  font-family: var(--ffxiv-npc-data-font);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}

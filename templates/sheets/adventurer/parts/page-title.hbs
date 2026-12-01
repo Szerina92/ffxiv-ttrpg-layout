@@ -1,0 +1,6 @@
+<header class="ffxiv-adventurer__page-title">
+  <span class="ffxiv-adventurer__page-name">{{actor.name}}</span>
+  {{#if adventurer.header.jobName}}
+    <span class="ffxiv-adventurer__page-job">LV{{adventurer.header.level}} · {{#if adventurer.header.roleLabel}}{{adventurer.header.roleLabel}}/{{/if}}{{adventurer.header.jobName}}</span>
+  {{/if}}
+</header>

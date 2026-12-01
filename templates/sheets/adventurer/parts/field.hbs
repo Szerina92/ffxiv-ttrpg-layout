@@ -1,0 +1,8 @@
+<label class="ffxiv-adventurer__field{{#if wide}} ffxiv-adventurer__field--wide{{/if}}{{#if number}} ffxiv-adventurer__field--number{{/if}}">
+  <span class="ffxiv-adventurer__field-label">{{label}}</span>
+  {{#if @root.actorEditMode}}
+    <input type="{{#if number}}number{{else}}text{{/if}}" name="{{name}}" value="{{value}}"{{#if placeholder}} placeholder="{{placeholder}}"{{/if}}{{#if number}} data-dtype="Number"{{/if}}>
+  {{else}}
+    <span class="ffxiv-adventurer__field-value">{{#if value}}{{value}}{{else}}{{placeholder}}{{/if}}</span>
+  {{/if}}
+</label>

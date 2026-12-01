@@ -52,11 +52,11 @@ const CALLOUT_BACKGROUNDS = Object.freeze({
 
 const CALLOUT_ICONS = Object.freeze({
   none: {
-    key: "IconNone",
+    label: "COMMON.None",
     className: null,
   },
   gm: {
-    key: "GM",
+    label: "USER.GM",
     className: "ffxiv-icon-gm",
   },
 });
@@ -258,7 +258,7 @@ function buildBackgroundEntries(menu, applyInsert) {
 function buildIconEntries(menu, applyInsert) {
   return Object.entries(CALLOUT_ICONS).map(([key, config]) => ({
     action: `ffxiv-callout-icon-${key}`,
-    title: localize(`FFXIVTTRPGLayout.Editor.${config.key}`),
+    title: localize(config.label),
     icon: key === "gm"
       ? `<img class="ffxiv-editor-icon-preview" src="modules/ffxiv-ttrpg-layout/images/Icons/GM.png" alt="GM">`
       : '<span class="ffxiv-editor-icon-none" aria-hidden="true">—</span>',

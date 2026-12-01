@@ -1,6 +1,6 @@
 /* Actor sheet */
 
-import { isAutoLinksEnabled, isModuleThemeEnabled } from "../settings.js";
+import { isPaperThemeEnabled } from "../settings.js";
 import { linkActorSheet } from "../utils/auto-links.js";
 import { watchElement } from "../utils/watch-element.js";
 import { enhanceCards } from "./actor-ability-cards.js";
@@ -26,12 +26,12 @@ function addMinionHeading(root) {
 function enhance(root, actor) {
   enhanceCards(root, actor);
   addMinionHeading(root);
-  if (actor.type === "character" && isAutoLinksEnabled()) linkActorSheet(root, actor);
+  if (actor.type === "character") linkActorSheet(root, actor);
 }
 
 export function registerActorSheet() {
   Hooks.on("renderActorSheetV2", (app, html) => {
-    if (!isModuleThemeEnabled()) return;
+    if (!isPaperThemeEnabled()) return;
     const actor = app.document;
     const root = html instanceof HTMLElement ? html : html?.[0];
     if (!actor || !root) return;

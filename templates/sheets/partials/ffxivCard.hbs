@@ -4,7 +4,7 @@
       <div class="ffxiv-class-summary__ability-head">
         {{#if card.img}}
           {{#if card.isItem}}
-            <a class="ffxiv-item-embed__item-link ffxiv-item-embed__icon-link" href="#" data-ffxiv-item-uuid="{{card.uuid}}" aria-label="{{localize 'FFXIVTTRPGLayout.Item.OpenItem' name=card.name}}">
+            <a class="ffxiv-item-embed__item-link ffxiv-item-embed__icon-link" href="#" data-ffxiv-item-uuid="{{card.uuid}}" aria-label="{{localize 'FFXIVTTRPGLayout.Open' name=card.name}}">
               <img src="{{card.img}}" alt="{{card.name}}" class="ffxiv-class-summary__ability-icon ffxiv-item-embed__icon" loading="lazy" />
             </a>
           {{else}}

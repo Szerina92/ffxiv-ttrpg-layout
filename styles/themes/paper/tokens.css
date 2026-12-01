@@ -3,7 +3,7 @@
    ========================================================= */
 
 .paper_theme,
-body.ffxiv-paper-theme .chat-ffxiv:is(.dark_theme, .light_theme, .blue_theme) {
+body.ffxiv-paper-chat .chat-ffxiv:is(.dark_theme, .light_theme, .blue_theme) {
   color-scheme: light;
 
   /* System theme variables */

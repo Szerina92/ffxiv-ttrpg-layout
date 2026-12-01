@@ -26,7 +26,7 @@ function localizeTag(tag) {
   const leaf = tagLeaf(normalized);
   const candidates = [
     normalized,
-    `FFXIVTTRPGLayout.Tag.${leaf}`,
+    `FFXIV.Tags.${leaf}`,
     `FFXIVTTRPGLayout.Item.${leaf}`,
   ];
 

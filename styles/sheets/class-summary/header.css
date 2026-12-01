@@ -3,9 +3,12 @@
    ========================================================= */
 
 .ffxiv-class-summary-page .window-content {
+  overflow: auto;
+}
+
+.ffxiv-class-summary-page:not(.ffxiv-page--edit) .window-content {
   padding: 0;
   background: var(--ffxiv-paper);
-  overflow: auto;
 }
 
 .ffxiv-class-summary {

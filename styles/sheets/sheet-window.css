@@ -1,0 +1,124 @@
+/* =========================================================
+   Layout sheets — shared window and controls
+   ========================================================= */
+
+.application.ffxiv.sheet.actor.ffxiv-layout-sheet {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+
+.application.ffxiv.sheet.actor.ffxiv-layout-sheet:has(.ffxiv.actor) {
+  min-width: 0;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+}
+
+.application.ffxiv.sheet.actor.ffxiv-layout-sheet > .window-content {
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+/* Header */
+
+.application.ffxiv-layout-sheet > .window-header {
+  position: absolute;
+  top: var(--layout-header-top, 0);
+  left: var(--layout-header-left, 0);
+  right: var(--layout-header-right, auto);
+  z-index: 3;
+  width: var(--layout-header-width, auto);
+  box-sizing: border-box;
+  padding: var(--layout-header-padding, 3px 8px);
+  border: 0;
+  background: transparent;
+  color: var(--layout-header-color, inherit);
+}
+
+.application.ffxiv-layout-sheet > .window-header .window-title {
+  visibility: hidden;
+}
+
+.application.ffxiv-layout-sheet > .window-header :is(button, a) {
+  color: var(--layout-control-color);
+}
+
+.application.ffxiv-layout-sheet > .window-header button.ffxiv-sheet-control,
+.application.ffxiv-layout-sheet > .window-header button.ffxiv-sheet-control:is(.active, :hover, :focus, :focus-visible) {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0 var(--layout-control-gap, 2px);
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  color: var(--layout-control-color);
+  font-size: 13px;
+  line-height: 1;
+}
+
+.application.ffxiv-layout-sheet > .window-header button.ffxiv-sheet-control:first-of-type {
+  margin-left: auto;
+}
+
+.application.ffxiv-layout-sheet > .window-header button.ffxiv-sheet-control:hover {
+  color: var(--layout-control-hover, var(--layout-control-color));
+}
+
+.application.ffxiv-layout-sheet > .window-header button.ffxiv-sheet-control[aria-pressed="true"] {
+  background: rgba(106, 74, 50, .16);
+}
+
+/* Minimized */
+
+.application.ffxiv-layout-sheet.minimized > .window-header {
+  position: relative;
+  inset: auto;
+  width: auto;
+  border-radius: 8px;
+}
+
+.application.ffxiv-layout-sheet.minimized > .window-header :is(.window-title, .window-icon) {
+  visibility: visible;
+  color: var(--layout-minimized-color);
+  text-shadow: none;
+}
+
+.application.ffxiv-layout-sheet.minimized > .window-header :is(button, a) {
+  color: var(--layout-minimized-control-color, var(--layout-minimized-color));
+  text-shadow: none;
+}
+
+.application.ffxiv-layout-sheet.minimized > .window-header .ffxiv-sheet-control {
+  display: none;
+}
+
+/* Small buttons */
+
+.ffxiv-mini-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid var(--ffxiv-npc-section-divider);
+  border-radius: 5px;
+  background: var(--ffxiv-button-surface);
+  color: var(--ffxiv-npc-border);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ffxiv-mini-button:hover {
+  background: var(--ffxiv-button-hover);
+}

@@ -83,3 +83,13 @@
     column-count: 1;
   }
 }
+
+/* Item card tooltip */
+
+.ffxiv-item-card-tooltip {
+  position: fixed;
+  z-index: 10000;
+  width: 340px;
+  pointer-events: none;
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .45));
+}

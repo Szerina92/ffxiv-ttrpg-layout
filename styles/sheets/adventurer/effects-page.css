@@ -1,0 +1,195 @@
+/* =========================================================
+   Adventurer Sheet — Effects page
+   ========================================================= */
+
+.ffxiv-adventurer__effects-page {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.ffxiv-adventurer__options {
+  margin-bottom: 0;
+}
+
+.ffxiv-adventurer__effects-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__effect-create {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border: 2px solid var(--ffxiv-gold-dark);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #e8cf8e, #c9a456);
+  color: var(--ffxiv-ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__effect-create:hover {
+  filter: brightness(1.05);
+  text-shadow: none;
+}
+
+.ffxiv-adventurer__effect-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ffxiv-adventurer__band-heading--temporary {
+  border-color: #1f4a6c;
+  background: #2b628d;
+}
+
+.ffxiv-adventurer__band-heading--passive {
+  border-color: var(--ffxiv-pet-border);
+  background: var(--ffxiv-pet-header);
+}
+
+.ffxiv-adventurer__band-heading--inactive {
+  border-color: #6b6559;
+  background: #8a8476;
+}
+
+.ffxiv-adventurer__effect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ffxiv-adventurer__effect {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 8px;
+  border: 2px solid var(--ffxiv-gold-dark);
+  border-radius: 6px;
+  background: var(--ffxiv-paper-light);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+}
+
+.ffxiv-adventurer__effect.is-disabled {
+  opacity: .55;
+}
+
+.ffxiv-adventurer__effect-icon {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.ffxiv-adventurer__effect-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ffxiv-adventurer__effect-meta strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ffxiv-adventurer__effect-meta span {
+  color: var(--ffxiv-muted);
+  font-size: 11px;
+}
+
+.ffxiv-adventurer__effect-duration {
+  color: var(--ffxiv-ink-soft);
+  font-size: 12px;
+  text-align: right;
+}
+
+.ffxiv-adventurer__effect-stack {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ffxiv-adventurer__effect-stack span {
+  min-width: 18px;
+  font-family: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.ffxiv-adventurer__effect-stack .effect-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--ffxiv-gold);
+  border-radius: 4px;
+  background: var(--ffxiv-paper-light);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ffxiv-adventurer__effect-controls {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.ffxiv-adventurer__effect-controls .effect-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--ffxiv-ink-soft);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.ffxiv-adventurer__effect-controls .fa-toggle-on {
+  color: var(--ffxiv-gold-dark);
+  font-size: 17px;
+}
+
+.ffxiv-adventurer__effect-controls .fa-toggle-off {
+  font-size: 17px;
+}
+
+.ffxiv-adventurer__effect-controls .ffxiv-adventurer__effect-delete {
+  color: var(--ffxiv-red-bright);
+}
+
+/* Pet removal */
+
+.ffxiv-adventurer__pet {
+  position: relative;
+}
+
+.ffxiv-adventurer .ffxiv-adventurer__pet-remove {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  z-index: 1;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--ffxiv-gold-dark);
+  border-radius: 50%;
+  background: var(--ffxiv-paper-light);
+  font-size: 12px;
+  line-height: 22px;
+}

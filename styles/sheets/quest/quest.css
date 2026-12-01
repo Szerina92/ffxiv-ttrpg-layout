@@ -1,0 +1,241 @@
+/* =========================================================
+   Quest Summary
+   ========================================================= */
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary {
+  position: relative;
+  margin: 0;
+  padding: 18px 20px 20px;
+  box-sizing: border-box;
+  border: 8px solid var(--ffxiv-gold-dark);
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, var(--ffxiv-paper-light), var(--ffxiv-paper)),
+    var(--ffxiv-paper);
+  box-shadow:
+    inset 0 0 0 1px var(--ffxiv-overlay-gold-025),
+    0 2px 8px var(--ffxiv-overlay-black-016);
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__level {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 58px;
+  min-height: 58px;
+  padding: 6px 10px;
+  border-radius: 50%;
+  background: var(--ffxiv-table-dark-2);
+  color: var(--ffxiv-white);
+  font-family: "Roboto", sans-serif;
+  font-size: 1.08rem;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__title-group {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 72px 0;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary--no-style .ffxiv-quest-summary__header {
+  min-height: 56px;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary--no-style .ffxiv-quest-summary__title-group {
+  padding-top: 0;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__style {
+  position: absolute;
+  left: 50%;
+  top: -47px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__style img {
+  display: block;
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px var(--ffxiv-overlay-black-016));
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__title {
+  margin: 0;
+  color: var(--ffxiv-ink);
+  font-family: "Roboto", sans-serif;
+  font-size: 1.38rem;
+  font-weight: 400;
+  letter-spacing: .025em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__subtitle {
+  margin-top: 4px;
+  color: var(--ffxiv-ink);
+  font-family: "Roboto", sans-serif;
+  font-size: .86rem;
+  font-weight: 400;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__rule {
+  height: 1px;
+  margin: 9px 0 12px;
+  background: var(--ffxiv-paper-dark);
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__image {
+  position: relative;
+  margin: 0 0 17px;
+  overflow: hidden;
+  background: var(--ffxiv-paper);
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      var(--ffxiv-paper) 0%,
+      color-mix(in srgb, var(--ffxiv-paper) 58%, transparent) 1.8%,
+      transparent 5.5%,
+      transparent 94.5%,
+      color-mix(in srgb, var(--ffxiv-paper) 58%, transparent) 98.2%,
+      var(--ffxiv-paper) 100%
+    ),
+    linear-gradient(
+      180deg,
+      var(--ffxiv-paper) 0%,
+      color-mix(in srgb, var(--ffxiv-paper) 58%, transparent) 1.8%,
+      transparent 5.5%,
+      transparent 94.5%,
+      color-mix(in srgb, var(--ffxiv-paper) 58%, transparent) 98.2%,
+      var(--ffxiv-paper) 100%
+    );
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__image img {
+  display: block;
+  width: 100%;
+  max-height: 320px;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: saturate(.92) contrast(.96);
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section {
+  min-width: 0;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section + .ffxiv-quest-summary__section {
+  margin-top: 18px;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section-title,
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__description-title {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 0 7px;
+  color: var(--ffxiv-white);
+  font-family: "Roboto", sans-serif;
+  font-size: .98rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow:
+    -1px -1px 0 rgba(0, 0, 0, .95),
+     1px -1px 0 rgba(0, 0, 0, .95),
+    -1px  1px 0 rgba(0, 0, 0, .95),
+     1px  1px 0 rgba(0, 0, 0, .95),
+     0 0 3px rgba(0, 0, 0, .9);
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section-title img,
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__description-title img {
+  width: 24px;
+  height: 23px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section-content {
+  min-width: 0;
+  font-family: "Roboto", sans-serif;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section-content > :first-child {
+  margin-top: .12em;
+}
+
+:is(.ffxiv-journal__text, .ffxiv-journal__custom-page, .ffxiv-quest-page, .ffxiv-quest-embed) .ffxiv-quest-summary__section-content > :last-child {
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   Quest embed
+   ========================================================= */
+
+document-embed.ffxiv-quest-embed {
+  display: block;
+  width: 50%;
+  margin: 1.45em auto;
+}
+
+document-embed.ffxiv-quest-embed.left {
+  float: left;
+  margin: 1.45em 24px 1.45em 0;
+}
+
+document-embed.ffxiv-quest-embed.right {
+  float: right;
+  margin: 1.45em 0 1.45em 24px;
+}
+
+/* =========================================================
+   Quest editor
+   ========================================================= */
+
+.ffxiv-quest-edit .form-fields > .ffxiv-quest-edit__style {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  object-fit: contain;
+}
+
+.ffxiv-quest-edit__image {
+  display: block;
+  max-width: 100%;
+  max-height: 180px;
+  margin: 0 auto;
+  border: 0;
+}

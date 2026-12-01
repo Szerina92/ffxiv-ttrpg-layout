@@ -1,0 +1,168 @@
+/* =========================================================
+   Page sheets — shared
+   ========================================================= */
+
+:is(.ffxiv-scenario-page, .ffxiv-challenge-page, .ffxiv-quest-page) .window-content {
+  overflow-y: auto;
+}
+
+:is(.ffxiv-scenario-page, .ffxiv-challenge-page, .ffxiv-quest-page):not(.ffxiv-page--edit) .window-content {
+  padding: 16px 20px 20px;
+  background: var(--ffxiv-paper);
+}
+
+/* Frame */
+
+.ffxiv-frame {
+  position: relative;
+  border: 2px solid var(--ffxiv-frame-line);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 4px rgba(238, 234, 221, .9), inset 0 0 0 5px rgba(128, 96, 45, .45);
+}
+
+.ffxiv-frame__point {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  box-sizing: border-box;
+  border: 2px solid var(--ffxiv-frame-line);
+  background: var(--ffxiv-paper);
+  transform: rotate(45deg);
+}
+
+.ffxiv-frame__point--left {
+  left: -9px;
+}
+
+.ffxiv-frame__point--right {
+  right: -9px;
+}
+
+.ffxiv-frame .ffxiv-frame__title {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 12px;
+  border: 0;
+  background: var(--ffxiv-paper);
+  color: var(--ffxiv-frame-title);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 19px;
+  font-variant: small-caps;
+  font-weight: 700;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ffxiv-frame__gem {
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--ffxiv-frame-line);
+  transform: rotate(45deg);
+}
+
+/* Fields */
+
+.ffxiv-page-rich {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.ffxiv-page-rich > :first-child {
+  margin-top: 0;
+}
+
+.ffxiv-page-rich > :last-child {
+  margin-bottom: 0;
+}
+
+/* Counter */
+
+.ffxiv-counter {
+  display: grid;
+  grid-template-areas: "value value" "minus plus";
+  grid-template-columns: repeat(2, 24px);
+  justify-content: center;
+  gap: 4px;
+}
+
+.ffxiv-counter input {
+  grid-area: value;
+  justify-self: center;
+  width: 56px;
+  min-width: 0;
+  height: auto;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid var(--ffxiv-frame-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ffxiv-ink-brown);
+  font-family: "Cinzel", "Trajan Pro", Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  appearance: textfield;
+}
+
+.ffxiv-counter input::-webkit-inner-spin-button,
+.ffxiv-counter input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+.ffxiv-counter button {
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.ffxiv-counter button:first-of-type {
+  grid-area: minus;
+}
+
+.ffxiv-counter button:last-of-type {
+  grid-area: plus;
+}
+
+.ffxiv-counter--large {
+  grid-template-columns: repeat(2, 32px);
+  gap: 6px 10px;
+}
+
+.ffxiv-counter--large input {
+  width: 80px;
+  font-size: 40px;
+}
+
+.ffxiv-counter--large button {
+  width: 32px;
+  height: 30px;
+}
+
+.ffxiv-counter--on-dark input {
+  border-bottom: 0;
+  border-radius: 4px;
+  background: var(--ffxiv-paper);
+}
+
+/* =========================================================
+   Inline rich text editor
+   ========================================================= */
+
+prose-mirror.ffxiv-inline-editor {
+  height: var(--ffxiv-editor-height, 200px);
+}

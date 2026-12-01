@@ -1,0 +1,31 @@
+<div class="ffxiv-challenge-edit">
+  <fieldset>
+    <legend>{{localize "FFXIVTTRPGLayout.Challenge.Goal"}}</legend>
+    {{formGroup systemFields.goal name="system.goal" value=challenge.goal}}
+    {{formGroup systemFields.deadline name="system.deadline" value=challenge.deadline}}
+    {{formGroup systemFields.deadlineRound name="system.deadlineRound" value=challenge.deadlineRound}}
+    {{formGroup systemFields.outcomeByRounds name="system.outcomeByRounds" value=challenge.outcomeByRounds}}
+    <div class="form-group stacked">
+      <label>{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.objective.label"}}</label>
+      {{> ffxivPageRich field=objective}}
+    </div>
+  </fieldset>
+
+  {{#each steps as |step|}}
+    <fieldset>
+      <legend>
+        {{localize "FFXIVTTRPGLayout.Challenge.Step"}} {{step.position}}
+        <button type="button" class="icon fa-solid fa-trash" data-action="removeStep" data-index="{{step.index}}" aria-label="{{localize 'FFXIVTTRPGLayout.Challenge.RemoveStep'}}"></button>
+      </legend>
+      {{formGroup @root.stepFields.task name=(concat step.path ".task") value=step.task}}
+      <div class="form-group stacked">
+        <label>{{localize "FFXIVTTRPGLayout.Challenge.FIELDS.steps.element.description.label"}}</label>
+        {{> ffxivPageRich field=step.description}}
+      </div>
+      {{formGroup @root.stepFields.actions name=(concat step.path ".actions") value=step.actions}}
+      {{formGroup @root.stepFields.successesRequired name=(concat step.path ".successesRequired") value=step.successesRequired}}
+    </fieldset>
+  {{/each}}
+
+  <button type="button" data-action="addStep"><i class="fa-solid fa-plus"></i> {{localize "FFXIVTTRPGLayout.Challenge.AddStep"}}</button>
+</div>

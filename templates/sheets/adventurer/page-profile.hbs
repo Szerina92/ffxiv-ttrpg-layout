@@ -1,0 +1,81 @@
+<div class="ffxiv-adventurer__profile">
+  <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--profile">{{localize "FFXIV.CharacterSheet.Profile"}}</h2>
+  <div class="ffxiv-adventurer__fields ffxiv-adventurer__fields--profile">
+    {{#each adventurer.profile.fields}}{{> ffxivAdventurerField}}{{/each}}
+  </div>
+
+  <div class="ffxiv-adventurer__profile-columns">
+    <section class="ffxiv-adventurer__profile-section">
+      <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--profile">{{localize "FFXIV.CharacterSheet.Appearance"}}</h2>
+      <div class="ffxiv-adventurer__fields">
+        {{#each adventurer.profile.appearance}}{{> ffxivAdventurerField}}{{/each}}
+      </div>
+    </section>
+    <section class="ffxiv-adventurer__profile-section">
+      <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--profile">{{localize "FFXIV.CharacterSheet.AdventuringRanks"}}</h2>
+      <div class="ffxiv-adventurer__fields ffxiv-adventurer__fields--ranks">
+        {{#each adventurer.profile.ranks}}{{> ffxivAdventurerField}}{{/each}}
+      </div>
+    </section>
+  </div>
+
+  <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--limit-break">{{adventurer.profile.traitHeading}}</h2>
+  <div class="ffxiv-adventurer__profile-trait">
+    <article class="ffxiv-adventurer-card ffxiv-adventurer-card--profile-trait">
+      <div class="ffxiv-adventurer-card__head">
+        {{#if actorEditMode}}
+          <input class="ffxiv-adventurer-card__name" type="text" name="system.profile_trait.name" value="{{system.profile_trait.name}}">
+        {{else}}
+          <strong class="ffxiv-adventurer-card__name">{{system.profile_trait.name}}</strong>
+        {{/if}}
+        <span class="ffxiv-adventurer-card__kind">{{localize "FFXIV.CharacterSheet.ProfileTrait"}}</span>
+      </div>
+      <div class="ffxiv-adventurer-card__body">
+        {{#if actorEditMode}}
+          <prose-mirror name="system.profile_trait.effect" value="{{source.profile_trait.effect}}" document-uuid="{{actor.uuid}}" class="ffxiv-inline-editor"></prose-mirror>
+        {{else}}
+          {{{profileTraitEffect}}}
+        {{/if}}
+      </div>
+    </article>
+
+    <div class="ffxiv-adventurer__titles">
+      <label class="ffxiv-adventurer__title-select">
+        <span class="ffxiv-adventurer__field-label">{{localize "FFXIV.CharacterSheet.ActiveTitle"}}</span>
+        {{#if actorEditMode}}
+          <select name="system.activeTitle">
+            <option value="">{{localize "FFXIV.None"}}</option>
+            {{#each adventurer.profile.titles}}
+              <option value="{{name}}" {{#if active}}selected{{/if}}>{{name}}</option>
+            {{/each}}
+          </select>
+        {{else}}
+          <span class="ffxiv-adventurer__title-active">{{#if adventurer.profile.activeTitle}}{{adventurer.profile.activeTitle.name}}{{else}}{{localize "FFXIV.None"}}{{/if}}</span>
+        {{/if}}
+      </label>
+      {{#if adventurer.profile.titles.length}}
+        <div class="ffxiv-adventurer__title-chips">
+          {{#each adventurer.profile.titles}}
+            <span class="ffxiv-adventurer__title-chip{{#if active}} is-active{{/if}}">
+              {{name}}
+              <button type="button" class="ffxiv-adventurer__title-delete ffxiv-adventurer__delete" data-item-id="{{id}}" aria-label="{{localize 'FFXIV.Item.Delete'}}">×</button>
+            </span>
+          {{/each}}
+        </div>
+      {{/if}}
+      {{#with adventurer.profile.activeTitle}}
+        {{#if source}}<div class="ffxiv-adventurer__title-source"><b>{{localize "FFXIV.Item.Source"}}:</b> {{source}}</div>{{/if}}
+        {{#if description}}<div class="ffxiv-adventurer__title-description">{{{description}}}</div>{{/if}}
+      {{/with}}
+    </div>
+  </div>
+
+  <h2 class="ffxiv-adventurer__band-heading ffxiv-adventurer__band-heading--profile">{{localize "FFXIV.CharacterSheet.Biography"}}</h2>
+  <div class="ffxiv-adventurer__biography">
+    {{#if actorEditMode}}
+      <prose-mirror name="system.biography" value="{{source.biography}}" document-uuid="{{actor.uuid}}" class="ffxiv-inline-editor"></prose-mirror>
+    {{else}}
+      {{{enriched.biography}}}
+    {{/if}}
+  </div>
+</div>

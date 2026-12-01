@@ -1,0 +1,166 @@
+<header class="ffxiv-adventurer__head">
+  <div class="ffxiv-adventurer__job-icon">
+    {{#if adventurer.header.jobIcon}}<img src="{{adventurer.header.jobIcon}}" alt="{{adventurer.header.jobName}}">{{/if}}
+  </div>
+  <div class="ffxiv-adventurer__identity">
+    <span class="ffxiv-adventurer__label">{{localize "FFXIVTTRPGLayout.AdventurerSheet.NameRace"}}</span>
+    {{#if actorEditMode}}
+      <div class="ffxiv-adventurer__identity-fields">
+        <input type="text" name="name" value="{{actor.name}}" placeholder="{{localize 'FFXIV.Name'}}">
+        <input type="text" name="system.appearance.race" value="{{system.appearance.race}}" placeholder="{{localize 'FFXIV.CharacterSheet.Race'}}">
+      </div>
+    {{else}}
+      <div class="ffxiv-adventurer__identity-line">
+        <span class="ffxiv-adventurer__name">{{actor.name}}</span>
+        {{#if adventurer.header.race}}
+          <span class="ffxiv-adventurer__divider">/</span>
+          <span class="ffxiv-adventurer__race">{{adventurer.header.race}}</span>
+        {{/if}}
+      </div>
+    {{/if}}
+  </div>
+</header>
+
+<div class="ffxiv-adventurer__band">
+  {{#if adventurer.header.jobName}}
+    <span class="ffxiv-adventurer__level">LV{{adventurer.header.level}}</span>
+    <span class="ffxiv-adventurer__job">{{#if adventurer.header.roleLabel}}{{adventurer.header.roleLabel}}/{{/if}}{{adventurer.header.jobName}}</span>
+  {{/if}}
+</div>
+
+<div class="ffxiv-adventurer__core">
+  <div class="ffxiv-adventurer__portrait">
+    <img class="actor-avatar" src="{{actor.img}}" alt="{{actor.name}}">
+  </div>
+
+  <div class="ffxiv-adventurer__attributes">
+    <div class="ffxiv-adventurer__attribute-column">
+      <span class="ffxiv-adventurer__attribute-heading">{{localize "FFXIV.Attributes.Primary"}}</span>
+      {{#each adventurer.attributes.primary}}
+        <button type="button" class="roll-attribute ffxiv-adventurer__attribute ffxiv-adventurer__attribute--primary" data-attribute="{{attribute}}">
+          <span>{{label}}</span><span>{{value}}</span>
+        </button>
+      {{/each}}
+    </div>
+    <div class="ffxiv-adventurer__attribute-column">
+      <span class="ffxiv-adventurer__attribute-heading">{{localize "FFXIV.Attributes.Secondary"}}</span>
+      {{#each adventurer.attributes.secondary}}
+        <div class="ffxiv-adventurer__attribute"><span>{{label}}</span><span class="ffxiv-adventurer__attribute-value">{{value}}</span></div>
+      {{/each}}
+      <div class="ffxiv-adventurer__attribute ffxiv-adventurer__attribute--speed">
+        <span>{{localize "FFXIV.Attributes.Speed"}}</span>
+        <span class="ffxiv-adventurer__attribute-value">{{adventurer.attributes.speed}}</span>
+        <span>{{adventurer.attributes.speedUnit}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ffxiv-adventurer__resources-row">
+  <div class="ffxiv-adventurer__resources">
+    <div class="ffxiv-adventurer__resource ffxiv-adventurer__resource--mp">
+      <div class="ffxiv-adventurer__resource-max">
+        <span class="ffxiv-adventurer__resource-name">MP</span>
+        <span class="ffxiv-adventurer__resource-label">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Max"}}</span>
+        <span class="ffxiv-adventurer__resource-total">{{system.mana.max}}</span>
+      </div>
+      <label class="ffxiv-adventurer__resource-current">
+        <span>{{localize "FFXIVTTRPGLayout.AdventurerSheet.Current"}}</span>
+        <span class="ffxiv-adventurer__stepper">
+          <input type="number" name="system.mana.value" value="{{system.mana.value}}" min="0" data-dtype="Number">
+          <span class="ffxiv-adventurer__stepper-buttons">
+            <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.mana.value" data-ffxiv-step="1" data-ffxiv-max="{{system.mana.max}}" aria-label="+1"><i class="fa-solid fa-caret-up"></i></button>
+            <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.mana.value" data-ffxiv-step="-1" data-ffxiv-max="{{system.mana.max}}" aria-label="-1"><i class="fa-solid fa-caret-down"></i></button>
+          </span>
+        </span>
+      </label>
+    </div>
+    <p class="ffxiv-adventurer__resource-note">{{localize "FFXIVTTRPGLayout.AdventurerSheet.MpRecovery"}}</p>
+    <div class="ffxiv-adventurer__resource ffxiv-adventurer__resource--hp">
+      <div class="ffxiv-adventurer__resource-max">
+        <span class="ffxiv-adventurer__resource-name">HP</span>
+        <span class="ffxiv-adventurer__resource-label">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Max"}}</span>
+        <span class="ffxiv-adventurer__resource-total">{{system.health.max}}</span>
+      </div>
+      <label class="ffxiv-adventurer__resource-current">
+        <span>{{localize "FFXIVTTRPGLayout.AdventurerSheet.Current"}}</span>
+        <span class="ffxiv-adventurer__stepper">
+          <input type="number" name="system.health.value" value="{{system.health.value}}" min="0" data-dtype="Number">
+          <span class="ffxiv-adventurer__stepper-buttons">
+            <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.health.value" data-ffxiv-step="1" data-ffxiv-max="{{system.health.max}}" aria-label="+1"><i class="fa-solid fa-caret-up"></i></button>
+            <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.health.value" data-ffxiv-step="-1" data-ffxiv-max="{{system.health.max}}" aria-label="-1"><i class="fa-solid fa-caret-down"></i></button>
+          </span>
+        </span>
+      </label>
+    </div>
+    <label class="ffxiv-adventurer__resource-current ffxiv-adventurer__barrier">
+      <span>{{localize "FFXIV.Health.barrier"}}</span>
+      <span class="ffxiv-adventurer__stepper">
+        <input type="number" name="system.barrier.value" value="{{system.barrier.value}}" min="0" data-dtype="Number">
+        <span class="ffxiv-adventurer__stepper-buttons">
+          <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.barrier.value" data-ffxiv-step="1" data-ffxiv-max="" aria-label="+1"><i class="fa-solid fa-caret-up"></i></button>
+          <button type="button" class="ffxiv-adventurer__step" data-ffxiv-field="system.barrier.value" data-ffxiv-step="-1" data-ffxiv-max="" aria-label="-1"><i class="fa-solid fa-caret-down"></i></button>
+        </span>
+      </span>
+    </label>
+  </div>
+
+  <div class="ffxiv-adventurer__inventory">
+    <nav class="ffxiv-adventurer__inventory-tabs">
+      <button type="button" data-ffxiv-group="inventory" data-ffxiv-tab="items">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Items"}}</button>
+      <button type="button" data-ffxiv-group="inventory" data-ffxiv-tab="minions">{{localize "FFXIV.CharacterSheet.Minions"}}</button>
+      <button type="button" data-ffxiv-group="inventory" data-ffxiv-tab="mounts">{{localize "FFXIVTTRPGLayout.AdventurerSheet.Mounts"}}</button>
+      <button type="button" data-ffxiv-group="inventory" data-ffxiv-tab="augments">{{localize "FFXIV.CharacterSheet.Augments"}}</button>
+      {{#if settings.showGear}}
+        <button type="button" data-ffxiv-group="inventory" data-ffxiv-tab="gear">{{localize "FFXIV.CharacterSheet.Gear"}}</button>
+      {{/if}}
+      {{#if editable}}
+        <button type="button" class="inventory-rest ffxiv-adventurer__rest"><i class="fa-solid fa-campground"></i> {{localize "FFXIV.Inventory.Rest"}}</button>
+      {{/if}}
+    </nav>
+
+    <div class="ffxiv-adventurer__inventory-panel" data-ffxiv-group="inventory" data-ffxiv-panel="items">
+      <div class="inventory-grid ffxiv-adventurer__inventory-grid">
+        {{> ffxivAdventurerFortune}}
+        {{#each (buildInventoryGrid actor.items adventurer.inventorySlots) as |item|}}
+          {{#if item}}
+            <div class="inventory-item" data-item-id="{{item.id}}" data-item-position="{{item.system.position}}" draggable="true" data-ffxiv-tooltip>
+              <img class="item-icon" src="{{item.img}}" alt="{{item.name}}">
+              <div class="item-shadow"></div>
+              <div class="item-tooltip" hidden></div>
+              {{#if item.system.stack}}<div class="item-quantity">{{item.system.quantity}}</div>{{/if}}
+            </div>
+          {{else}}
+            <div class="inventory-item empty-slot" data-item-position="{{add @index 1}}" draggable="false">
+              <div class="item-shadow"></div>
+            </div>
+          {{/if}}
+        {{/each}}
+      </div>
+    </div>
+
+    <div class="ffxiv-adventurer__inventory-panel" data-ffxiv-group="inventory" data-ffxiv-panel="minions">
+      {{> ffxivAdventurerCompanions slots=adventurer.minions}}
+    </div>
+
+    <div class="ffxiv-adventurer__inventory-panel" data-ffxiv-group="inventory" data-ffxiv-panel="mounts">
+      {{> ffxivAdventurerCompanions slots=adventurer.mounts}}
+    </div>
+
+    <div class="ffxiv-adventurer__inventory-panel" data-ffxiv-group="inventory" data-ffxiv-panel="augments">
+      {{> ffxivAdventurerCompanions slots=adventurer.augments}}
+    </div>
+
+    {{#if settings.showGear}}
+      <div class="ffxiv-adventurer__inventory-panel ffxiv-adventurer__gear" data-ffxiv-group="inventory" data-ffxiv-panel="gear">
+        {{> "systems/ffxiv/templates/actor/parts/actor-gear.hbs"}}
+      </div>
+    {{/if}}
+  </div>
+</div>
+
+<section class="ffxiv-adventurer__limit-break">
+  <div class="ffxiv-adventurer__limit-break-list">
+    {{#each adventurer.limitBreaks}}{{> ffxivAdventurerCard}}{{/each}}
+  </div>
+</section>

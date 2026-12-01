@@ -1,0 +1,10 @@
+{{#if system.job_resources_max}}
+  <div class="ability-limitations ffxiv-adventurer-card__uses">
+    {{#repeat system.job_resources_max}}
+      <div class="limitation-wrapper">
+        <input type="checkbox" class="job_resource" data-index="{{index}}" data-item-id="{{../_id}}" {{#if (lookup ../system.job_resource_status index)}}checked{{/if}}>
+        <span class="checkmark"></span>
+      </div>
+    {{/repeat}}
+  </div>
+{{/if}}

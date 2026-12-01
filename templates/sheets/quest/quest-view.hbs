@@ -1,0 +1,32 @@
+<div class="ffxiv-quest-summary{{#unless quest.style}} ffxiv-quest-summary--no-style{{/unless}}">
+  <div class="ffxiv-quest-summary__header">
+    <div class="ffxiv-quest-summary__level">{{quest.level}}</div>
+    {{#if quest.style}}
+      <div class="ffxiv-quest-summary__style" data-ffxiv-quest-style-label="{{quest.style.label}}"><img src="{{quest.style.image}}" alt="" aria-hidden="true"></div>
+    {{/if}}
+    <div class="ffxiv-quest-summary__title-group">
+      <div class="ffxiv-quest-summary__title">{{quest.name}}</div>
+      <div class="ffxiv-quest-summary__subtitle">{{localize "FFXIVTTRPGLayout.Quest.PlayerInformation"}}</div>
+    </div>
+  </div>
+  <div class="ffxiv-quest-summary__rule"></div>
+  {{#if quest.image}}
+    <div class="ffxiv-quest-summary__image"><img src="{{quest.image}}" alt="" aria-hidden="true"></div>
+  {{/if}}
+  <div class="ffxiv-quest-summary__section">
+    <div class="ffxiv-quest-summary__section-title">
+      <img src="modules/ffxiv-ttrpg-layout/images/Icons/Journal_detail_hr1_04.png" alt="" aria-hidden="true">
+      <span>{{localize "FFXIVTTRPGLayout.Quest.FIELDS.description.label"}}</span>
+    </div>
+    <div class="ffxiv-quest-summary__section-content">{{{quest.description}}}</div>
+  </div>
+  {{#if quest.showObjectives}}
+    <div class="ffxiv-quest-summary__section">
+      <div class="ffxiv-quest-summary__section-title">
+        <img src="modules/ffxiv-ttrpg-layout/images/Icons/Journal_detail_hr1_01.png" alt="" aria-hidden="true">
+        <span>{{localize "FFXIVTTRPGLayout.Quest.FIELDS.objectives.label"}}</span>
+      </div>
+      <div class="ffxiv-quest-summary__section-content">{{{quest.objectives}}}</div>
+    </div>
+  {{/if}}
+</div>

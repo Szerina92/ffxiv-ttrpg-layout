@@ -1,0 +1,20 @@
+/* =========================================================
+   Scenario Outline page
+   ========================================================= */
+
+.ffxiv-scenario {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 18px 10px 10px;
+  color: var(--ffxiv-ink);
+  font-family: "Roboto", sans-serif;
+}
+
+.ffxiv-scenario__section {
+  padding: 24px 26px 18px;
+}
+
+.ffxiv-scenario__content {
+  min-height: 92px;
+}
